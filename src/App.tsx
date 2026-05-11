@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
 import { 
   Users, 
@@ -47,7 +47,120 @@ interface Event {
 
 // --- Constants ---
 
-const ROTARY_LOGO_URL = "https://rotary-ribi.org/upimages/PageMainPics/4_Wheel2013_Transp_1200.png";
+const ROTARY_LOGO_URL = "https://lh3.googleusercontent.com/d/1HYbkrZlqp4ez0mBnmggg2Ze2Jqn88rhK";
+
+const EVENTS: Event[] = [
+  { 
+    month: 'MAY', 
+    day: '10', 
+    title: 'Fellowship Meeting: Youth at the Forefront of Change', 
+    lead: 'Rtn. Kunle Awotiku',
+    time: '4:00 PM - 6:00 PM',
+    location: 'Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.',
+    description: 'A transformative session with Rtn. Kunle Awotiku discussing the pivotal role of youth in driving societal growth and sustainable change.'
+  },
+  { 
+    month: 'MAY', 
+    day: '24', 
+    title: 'Joint Fellowship with Selected Rotaract Clubs', 
+    lead: 'Rtr. Risqat Adejumo',
+    time: '4:00 PM',
+    location: 'Rotary House Iyaganku, Ibadan',
+    description: 'A grand gathering of various Rotaract clubs in Ibadan for networking, collaboration, and shared fellowship at the prestigious Rotary House.'
+  },
+  { 
+    month: 'JUN', 
+    day: '13', 
+    title: 'Service Outreach: Omi Adio', 
+    lead: 'Rtr. Toffy',
+    time: '9:00 AM - 3:00 PM',
+    location: 'Omi Adio Primary School',
+    description: 'Hands-on community project involving the renovation of classroom facilities and a vocational workshop for adult residents of the Omi Adio settlement.'
+  },
+];
+
+const isPastEvent = (month: string, day: string) => {
+  const monthMap: { [key: string]: number } = { 'MAY': 4, 'JUN': 5 }; // JS months are 0-indexed
+  const now = new Date();
+  const eventDate = new Date(2026, monthMap[month], parseInt(day), 23, 59, 59);
+  return now > eventDate;
+};
+
+const Marquee = () => {
+  const announcements = [
+    "📅 Upcoming Joint Fellowship with Selected Rotaract Clubs: May 24, 2026 by 4pm at Rotary House Iyaganku, Ibadan"
+  ];
+  
+  return (
+    <div className="bg-rotaract-cranberry text-white py-2 overflow-hidden whitespace-nowrap border-b border-white/10 z-[60] relative">
+      <div className="flex animate-marquee gap-10">
+        {[...announcements, ...announcements, ...announcements, ...announcements].map((text, i) => (
+          <span key={i} className="text-[10px] font-black uppercase tracking-[0.2em] flex items-center gap-2">
+            <span className="w-1.5 h-1.5 bg-rotaract-secondary rounded-full"></span>
+            {text}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const DonationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => void }) => {
+  if (!isOpen) return null;
+
+  return (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm"
+        />
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.95 }}
+          className="relative bg-white w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl z-10 p-8 text-center"
+        >
+          <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-brand-dark transition-colors">
+            <X size={24} />
+          </button>
+          <div className="w-16 h-16 bg-rotaract-cranberry/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <Heart size={32} className="text-rotaract-cranberry fill-rotaract-cranberry" />
+          </div>
+          <h3 className="text-2xl font-black text-brand-dark mb-2 tracking-tight">Support Our Service</h3>
+          <p className="text-brand-muted text-sm mb-8 leading-relaxed">
+            Your contributions help us fund life-changing projects in our community. Every donation makes a real difference.
+          </p>
+          
+          <div className="bg-brand-bg p-6 rounded-2xl border border-gray-100 text-left space-y-4">
+            <div>
+              <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Bank Name</div>
+              <div className="text-lg font-black text-brand-dark">Union Bank</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Account Number</div>
+              <div className="text-2xl font-black text-brand-dark tracking-tighter">0206400663</div>
+            </div>
+            <div>
+              <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Account Name</div>
+              <div className="text-sm font-bold text-brand-dark">Rotaract Club Of Ibadan Ring Road</div>
+            </div>
+          </div>
+          
+          <button 
+            onClick={onClose}
+            className="w-full mt-8 bg-rotaract-cranberry text-white py-4 rounded-xl font-bold hover:bg-opacity-90 transition-all shadow-lg"
+          >
+            I've Made a Donation
+          </button>
+        </motion.div>
+      </div>
+    </AnimatePresence>
+  );
+};
 
 const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => void, event: Event | null }) => {
   if (!isOpen || !event) return null;
@@ -68,12 +181,12 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           className="relative bg-white w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl z-10"
         >
-          <div className="bg-rotary-blue p-8 text-white relative">
+          <div className="bg-rotaract-cranberry p-8 text-white relative">
             <button onClick={onClose} className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors">
               <X size={24} />
             </button>
             <div className="flex items-center gap-4 mb-4">
-              <div className="bg-rotaract-gold text-white px-4 py-2 rounded-xl font-black text-xl">
+              <div className="bg-rotaract-secondary text-white px-4 py-2 rounded-xl font-black text-xl">
                 {event.day} {event.month}
               </div>
               <span className="text-white/60 font-bold uppercase tracking-widest text-xs">Upcoming Event</span>
@@ -84,13 +197,13 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
           <div className="p-8 space-y-6">
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-1">
-                <div className="text-[10px] font-bold text-rotaract-gold uppercase tracking-widest flex items-center gap-1.5">
+                <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
                   <Clock size={12} /> Time
                 </div>
                 <div className="text-sm font-bold text-brand-dark">{event.time}</div>
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-bold text-rotaract-gold uppercase tracking-widest flex items-center gap-1.5">
+                <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
                   <MapPin size={12} /> Venue
                 </div>
                 <div className="text-sm font-bold text-brand-dark">{event.location}</div>
@@ -98,7 +211,7 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
             </div>
 
             <div className="space-y-2">
-              <div className="text-[10px] font-bold text-rotaract-gold uppercase tracking-widest flex items-center gap-1.5">
+              <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
                 <Info size={12} /> About this event
               </div>
               <p className="text-sm text-brand-muted leading-relaxed">
@@ -108,7 +221,7 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
 
             <div className="pt-6 border-t border-gray-100 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-rotary-blue">
+                <div className="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-rotaract-cranberry">
                   <User size={20} />
                 </div>
                 <div>
@@ -116,7 +229,7 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
                   <div className="text-xs font-black text-brand-dark">{event.lead}</div>
                 </div>
               </div>
-              <button className="bg-rotary-blue text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-md hover:bg-opacity-90 transition-all">
+              <button className="bg-rotaract-cranberry text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-md hover:bg-opacity-90 transition-all">
                 RSVP Now
               </button>
             </div>
@@ -127,9 +240,10 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
   );
 };
 
-const Navbar = () => {
+const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => void, currentView: string }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [showDonation, setShowDonation] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -138,93 +252,122 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Board', href: '#board' },
-    { name: 'Impact', href: '#impact-report' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Gallery', href: '#gallery' },
-    { name: 'Events', href: '#events' },
+    { name: 'Home', href: '#home', view: 'home' },
+    { name: 'About', href: '#about', view: 'home' },
+    { name: 'Impact', href: '#impact-report', view: 'home' },
+    { name: 'Projects', href: '#projects', view: 'home' },
+    { name: 'Events', href: '#events', view: 'home' },
+    { name: 'Blog', href: '#blog', view: 'blog' },
   ];
 
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-4 h-20 flex items-center border-b border-gray-100' : 'bg-transparent py-8 h-32 md:h-40 flex items-center'}`}>
-      <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center">
-        <a href="#home" className="flex items-center gap-4 group">
-          <div className="relative">
-            <div className={`absolute inset-0 bg-rotaract-gold/20 rounded-full blur-xl transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}></div>
-            <img 
-              src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
-              alt="Rotaract Club Of Ibadan Ring Road" 
-              className={`w-auto object-contain relative z-10 transition-all duration-500 group-hover:scale-110 ${scrolled ? 'h-14 md:h-16' : 'h-24 md:h-32'}`}
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                const fallback = e.currentTarget.parentElement?.nextElementSibling;
-                if (fallback) fallback.classList.remove('hidden');
-              }}
-            />
-          </div>
-          <div className="hidden flex flex-col pointer-events-none">
-            <span className={`text-xl font-black tracking-tighter leading-none transition-colors duration-300 ${scrolled ? 'text-rotary-blue' : 'text-white'}`}>Rotaract Club Of</span>
-            <span className="text-2xl font-black tracking-tight leading-none text-rotaract-gold italic">Ibadan Ring Road</span>
-          </div>
-        </a>
-
-        {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8 font-medium text-sm">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className={`transition-colors hover:text-rotaract-gold ${scrolled ? 'text-brand-muted hover:text-rotary-blue' : 'text-white/80 hover:text-white'}`}
-            >
-              {link.name}
-            </a>
-          ))}
-          <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="bg-rotaract-gold text-white px-6 py-2.5 rounded-full font-bold shadow-md hover:scale-105 transition-all">
-            Join Us
-          </a>
-        </div>
-
-        {/* Mobile Toggle */}
-        <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} /> : <Menu size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} />}
-        </button>
-      </div>
-
-      {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-white shadow-2xl py-10 flex flex-col items-center gap-8 md:hidden border-t border-gray-50"
+    <>
+      <Marquee />
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-4 h-16 flex items-center border-b border-gray-100' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
+        <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center">
+          <button 
+            onClick={() => setView('home')} 
+            className="flex items-center gap-4 group"
           >
+            <div className="relative">
+              <div className={`absolute inset-0 bg-rotaract-cranberry/20 rounded-full blur-xl transition-opacity duration-500 ${scrolled ? 'opacity-0' : 'opacity-100'}`}></div>
+              <img 
+                src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
+                alt="Rotaract Club Of Ibadan Ring Road" 
+                className={`w-auto object-contain relative z-10 transition-all duration-500 group-hover:scale-125 ${scrolled ? 'h-16 md:h-18' : 'h-36 md:h-40'}`}
+                referrerPolicy="no-referrer"
+              />
+            </div>
+          </button>
+
+          {/* Desktop Links */}
+          <div className="hidden md:flex items-center gap-8 font-medium text-sm">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
-                href={link.href} 
-                onClick={() => setIsOpen(false)}
-                className="text-brand-dark font-bold text-lg"
+                href={link.href}
+                onClick={(e) => {
+                  if (link.view === 'blog') {
+                    e.preventDefault();
+                    setView('blog');
+                  } else if (currentView === 'blog') {
+                     // If on blog page and clicking a home section link
+                     setView('home');
+                  }
+                }}
+                className={`transition-colors hover:text-rotaract-cranberry ${scrolled ? 'text-brand-muted hover:text-rotaract-cranberry' : 'text-white/80 hover:text-white'} ${currentView === link.view && link.view === 'blog' ? 'text-rotaract-cranberry font-black' : ''}`}
               >
                 {link.name}
               </a>
             ))}
-            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="bg-rotaract-gold text-white px-10 py-3 rounded-full font-bold text-lg shadow-lg">
+            <button 
+              onClick={() => setShowDonation(true)}
+              className="bg-rotaract-cranberry text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:scale-105 transition-all text-xs uppercase tracking-widest"
+            >
+              Donate
+            </button>
+            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="bg-rotaract-secondary text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:scale-105 transition-all text-xs uppercase tracking-widest">
               Join Us
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} /> : <Menu size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} />}
+          </button>
+        </div>
+
+        {/* Mobile Drawer */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div 
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              className="absolute top-full left-0 w-full bg-white shadow-2xl py-10 flex flex-col items-center gap-8 md:hidden border-t border-gray-50"
+            >
+              {navLinks.map((link) => (
+                <a 
+                  key={link.name} 
+                  href={link.href} 
+                  onClick={(e) => {
+                    setIsOpen(false);
+                    if (link.view === 'blog') {
+                      e.preventDefault();
+                      setView('blog');
+                    } else if (currentView === 'blog') {
+                      setView('home');
+                    }
+                  }}
+                  className="text-brand-dark font-bold text-lg"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <button 
+                onClick={() => {
+                  setIsOpen(false);
+                  setShowDonation(true);
+                }}
+                className="bg-rotaract-cranberry text-white px-10 py-3 rounded-xl font-bold text-lg shadow-lg"
+              >
+                Donate
+              </button>
+              <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" onClick={() => setIsOpen(false)} className="bg-rotaract-secondary text-white px-10 py-3 rounded-xl font-bold text-lg shadow-lg">
+                Join Us
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+      <DonationModal isOpen={showDonation} onClose={() => setShowDonation(false)} />
+    </>
   );
 };
 
-const Hero = () => {
+const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   return (
-    <section id="home" className="relative min-h-[700px] md:h-[90vh] bg-rotary-blue flex items-center overflow-hidden">
+    <section id="home" className="relative min-h-[700px] md:h-[90vh] bg-rotaract-cranberry flex items-center overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <img 
@@ -233,8 +376,8 @@ const Hero = () => {
           className="w-full h-full object-cover object-[50%_15%]"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-rotary-blue/80 backdrop-blur-[2px] transition-all duration-700"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-rotary-blue via-rotary-blue/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-rotaract-cranberry/80 backdrop-blur-[2px] transition-all duration-700"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-rotaract-cranberry via-rotaract-cranberry/40 to-transparent"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-20"></div>
       </div>
 
@@ -247,25 +390,25 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="max-w-md"
         >
-          <span className="inline-block bg-rotaract-gold text-rotary-blue text-[10px] font-bold tracking-widest px-3 py-1 rounded mb-6 uppercase">
+          <span className="inline-block bg-rotaract-secondary text-white text-[10px] font-bold tracking-widest px-3 py-1 rounded mb-6 uppercase">
             Service Above Self
           </span>
           <h1 className="text-5xl md:text-6xl font-extrabold leading-[1.1] mb-6 tracking-tight text-white italic">
             Young Leaders. <br/>Real Service. <br/>Lasting Impact.
           </h1>
           <p className="text-blue-100 text-lg mb-8 leading-relaxed font-light">
-            Rotaract Club Of Ibadan Ring Road empowers young professionals to take action in their communities and lead meaningful change.
+            Rotaract empowers young professionals to take action in their communities and lead meaningful change.
           </p>
           <div className="flex gap-4">
-            <a href="#about" className="bg-white text-rotary-blue px-8 py-3 rounded-lg font-bold flex items-center shadow-lg hover:bg-gray-50 transition-all">
-              Learn More <span className="ml-2">→</span>
-            </a>
-            <a href="#projects" className="border-2 border-white/30 text-white px-8 py-3 rounded-lg font-bold hover:bg-white/10 transition-all">
+            <button onClick={() => setView('blog')} className="bg-white text-rotaract-cranberry px-8 py-3 rounded-xl font-bold flex items-center shadow-lg hover:bg-gray-50 transition-all">
+              Read Our Blog <span className="ml-2">→</span>
+            </button>
+            <a href="#projects" className="border-2 border-white/30 text-white px-8 py-3 rounded-xl font-bold hover:bg-white/10 transition-all">
               Our Projects
             </a>
           </div>
         </motion.div>
-
+        {/* Rest of the Hero component remains basically the same */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -286,59 +429,18 @@ const Hero = () => {
             }}
             style={{ transformStyle: "preserve-3d" }}
           >
-            {/* Soft Glow Background */}
-            <div className="absolute inset-0 bg-rotaract-gold/20 rounded-full blur-[100px] animate-pulse"></div>
-            
-            {/* The 3D Wheel (Layered for Depth) */}
+            <div className="absolute inset-0 bg-rotaract-secondary/20 rounded-full blur-[100px] animate-pulse"></div>
             <div className="absolute inset-0 flex items-center justify-center" style={{ transform: "translateZ(20px)" }}>
               <img 
                 src={ROTARY_LOGO_URL}
                 alt="3D Rotary Wheel"
-                className="w-full h-full object-contain filter drop-shadow-[0_0_50px_rgba(247,168,27,0.6)]"
-                style={{ 
-                  filter: 'contrast(1.1) brightness(1.1)',
-                }}
+                className="w-full h-full object-contain filter drop-shadow-[0_0_50px_rgba(30,41,59,0.6)]"
                 referrerPolicy="no-referrer"
               />
             </div>
-
-            {/* Orbital Rings */}
-            <div className="absolute inset-0 opacity-20" style={{ transform: "rotateX(75deg) translateZ(-50px)" }}>
-              <div className="w-full h-full border-[1px] border-white rounded-full"></div>
-            </div>
-            <div className="absolute inset-0 opacity-10" style={{ transform: "rotateY(75deg) translateZ(50px)" }}>
-              <div className="w-full h-full border-[1px] border-white rounded-full"></div>
-            </div>
-
-            {/* Floating Service Particles */}
-            {[...Array(5)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-1.5 h-1.5 bg-white rounded-full"
-                animate={{
-                  y: [0, -40, 0],
-                  opacity: [0.2, 0.8, 0.2],
-                  scale: [1, 1.5, 1],
-                }}
-                transition={{
-                  duration: 4 + i,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: i * 0.5
-                }}
-                style={{
-                  top: `${20 + i * 15}%`,
-                  left: `${10 + i * 20}%`,
-                  boxShadow: "0 0 15px white",
-                  transform: `translateZ(${30 + i * 20}px)`
-                }}
-              />
-            ))}
           </motion.div>
-          
-          {/* Static Center Badge Overlay (Optional: Fixed in 2D space relative to parent) */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center w-24 h-24 md:w-32 md:h-32 bg-white/5 backdrop-blur-md rounded-full border border-white/10 shadow-2xl z-20 pointer-events-none">
-            <div className="text-rotaract-gold font-black text-[10px] md:text-xs tracking-[0.3em] uppercase">Service</div>
+            <div className="text-rotaract-secondary font-black text-[10px] md:text-xs tracking-[0.3em] uppercase">Service</div>
           </div>
         </motion.div>
       </div>
@@ -390,18 +492,18 @@ const Impact = () => {
   };
 
   return (
-    <section id="impact" className="bg-rotaract-gold h-auto py-10 md:h-24 md:py-0 flex items-center justify-around px-12 border-b border-white/10">
+    <section id="impact" className="bg-rotaract-secondary h-auto py-10 md:h-24 md:py-0 flex items-center justify-around px-12 border-b border-white/10">
       <div className="max-w-7xl mx-auto w-full flex flex-wrap md:flex-nowrap items-center justify-around gap-8">
         {stats.map((stat, i) => (
           <div key={i} className="flex items-center gap-8 md:gap-12 lg:gap-16">
             <div className="text-center">
-              <div className="text-3xl font-black text-rotary-blue tracking-tighter">
+              <div className="text-3xl font-black text-rotaract-cranberry tracking-tighter">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-[10px] uppercase font-bold text-rotary-blue/70 tracking-widest mt-0.5">{stat.label}</div>
+              <div className="text-[10px] uppercase font-bold text-rotaract-cranberry/70 tracking-widest mt-0.5">{stat.label}</div>
             </div>
             {i < stats.length - 1 && (
-              <div className="hidden md:block h-8 w-px bg-rotary-blue/20"></div>
+              <div className="hidden md:block h-8 w-px bg-rotaract-cranberry/20"></div>
             )}
           </div>
         ))}
@@ -412,53 +514,31 @@ const Impact = () => {
 
 const YearTheme = () => {
   return (
-    <section className="py-20 bg-white overflow-hidden relative border-b border-gray-50">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-gold/30 to-transparent"></div>
-      <div className="max-w-7xl mx-auto px-12 text-center">
+    <section className="py-24 bg-white overflow-hidden relative border-b border-gray-50">
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/30 to-transparent"></div>
+      <div className="max-w-6xl mx-auto px-12 text-center">
         <motion.div
            initial={{ opacity: 0, y: 30 }}
            whileInView={{ opacity: 1, y: 0 }}
            transition={{ duration: 0.8 }}
            viewport={{ once: true }}
-           className="relative inline-block"
-           style={{ perspective: '1000px' }}
+           className="relative"
         >
-          <div className="text-[10px] md:text-sm font-black uppercase tracking-[0.5em] text-rotary-blue/40 mb-6 drop-shadow-sm">
-            Presidential Message 2025–2026
+          <div className="text-[10px] md:text-sm font-black uppercase tracking-[0.5em] text-rotaract-cranberry/40 mb-8">
+            Presidential Theme 2025–2026
           </div>
           
-          <motion.div 
-            className="relative"
-            animate={{ 
-              rotateX: [0, 5, 0, -5, 0],
-              rotateY: [0, 10, 0, -10, 0] 
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          >
-             <h2 
-              className="text-7xl md:text-[140px] font-black leading-none tracking-tighter text-rotary-blue italic select-none"
-              style={{
-                textShadow: `
-                  0 1px 0 #ccc,
-                  0 2px 0 #c9c9c9,
-                  0 3px 0 #bbb,
-                  0 4px 0 #b9b9b9,
-                  0 5px 0 #aaa,
-                  0 6px 1px rgba(0,0,0,.1),
-                  0 0 5px rgba(0,0,0,.1),
-                  0 1px 3px rgba(0,0,0,.3),
-                  0 3px 5px rgba(0,0,0,.2),
-                  0 5px 10px rgba(0,0,0,.25),
-                  0 10px 10px rgba(0,0,0,.2),
-                  0 20px 20px rgba(0,0,0,.15)
-                `
-              }}
-            >
-              Unite for <br className="md:hidden" /> <span className="text-rotaract-gold">Good</span>
-            </h2>
-          </motion.div>
+          <div className="relative group max-w-5xl mx-auto">
+            <div className="absolute -inset-8 bg-rotaract-secondary/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            <img 
+              src="https://lh3.googleusercontent.com/d/1phtAxfMWYevCdG9kM2Tpy6aHHMKQMQqd" 
+              alt="Unite for Good Theme" 
+              className="w-full h-auto rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
+              referrerPolicy="no-referrer"
+            />
+          </div>
 
-          <div className="mt-12 text-rotary-blue font-bold tracking-[0.2em] text-xs md:text-sm border-t border-rotaract-gold/20 pt-6 inline-block">
+          <div className="mt-12 text-rotaract-cranberry font-bold tracking-[0.2em] text-xs md:text-sm border-t border-rotaract-cranberry/10 pt-8 inline-block">
             STRENGTH IN UNITY · IMPACT THROUGH SERVICE
           </div>
         </motion.div>
@@ -478,28 +558,25 @@ const About = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-gold mb-4">The Foundation</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-4">The Foundation</h2>
             <h3 className="text-4xl font-extrabold text-brand-dark mb-8 leading-[1.2] tracking-tight">
               Rooted in Service, <br />
-              <span className="text-rotary-blue italic">Part of the Global Rotary Family.</span>
+              <span className="text-rotaract-cranberry italic">Part of the Global Rotary Family.</span>
             </h3>
             <div className="space-y-6 text-brand-muted leading-relaxed text-sm lg:text-base">
               <p>
-                Rotaract Club Of Ibadan Ring Road is a service organization sponsored by the Rotary Club of Ring Road, Ibadan. As part of Rotary International, we are members of a global network of 1.4 million neighbors, friends, and leaders who see a world where people unite and take action to create lasting change.
-              </p>
-              <p>
-                Our partnership with Rotary International gives us the mentorship, resources, and global reach to tackle the most pressing humanitarian challenges, starting right here in Ibadan. We share the Rotary vision of building a better world through service, fellowship, and integrity.
+                Rotaract empowers young professionals like us through the mentorship and global reach of Rotary International to tackle the most pressing humanitarian challenges, starting right here in Ibadan.
               </p>
               <div className="pt-6 flex items-center gap-8 opacity-80 filter grayscale hover:grayscale-0 transition-all duration-500">
                 <img 
                   src={ROTARY_LOGO_URL} 
                   alt="Rotary International Logo" 
-                  className="h-10 md:h-12 object-contain"
+                  className="h-14 md:h-16 object-contain"
                   referrerPolicy="no-referrer"
                 />
                 <div className="h-10 w-px bg-gray-200"></div>
                 <div className="text-[11px] font-bold text-brand-muted uppercase tracking-[0.2em] leading-tight">
-                  Official Sponsor of <br /> Rotaract Club of Ibadan Ring Road
+                  Sponsor Club: <br /> Rotary Club of Ibadan Ring Road
                 </div>
               </div>
             </div>
@@ -507,16 +584,16 @@ const About = () => {
 
           <div className="grid grid-cols-1 gap-6">
             <div className="flex flex-col justify-center items-center text-center p-12 bg-brand-bg rounded-[40px] border border-gray-50 shadow-sm relative overflow-hidden group">
-               <div className="absolute inset-0 bg-rotary-blue/5 scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full"></div>
-               <div className="italic font-serif text-3xl md:text-5xl text-rotary-blue mb-4 relative z-10">"Service Above Self"</div>
-               <div className="text-rotaract-gold font-bold text-xs uppercase tracking-[0.3em] relative z-10">The Universal Rotary Motto</div>
+               <div className="absolute inset-0 bg-rotaract-cranberry/5 scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full"></div>
+               <div className="italic font-serif text-3xl md:text-5xl text-rotaract-cranberry mb-4 relative z-10">"Service Above Self"</div>
+               <div className="text-rotaract-secondary font-bold text-xs uppercase tracking-[0.3em] relative z-10">The Rotary Motto</div>
             </div>
-            <div className="bg-white p-8 rounded-3xl border-l-4 border-rotaract-gold shadow-sm flex items-start gap-6 hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center shrink-0">
-                <Globe size={20} className="text-rotary-blue" />
+            <div className="bg-white p-8 rounded-3xl border-l-4 border-rotaract-secondary shadow-sm flex items-start gap-6 hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 bg-pink-50 rounded-lg flex items-center justify-center shrink-0">
+                <Globe size={20} className="text-rotaract-cranberry" />
               </div>
               <div>
-                <div className="font-bold text-rotary-blue text-lg">Global Connectivity</div>
+                <div className="font-bold text-rotaract-cranberry text-lg">Global Connectivity</div>
                 <p className="text-xs lg:text-sm text-brand-muted mt-2 font-medium">As Rotaractors, we are part of District 9126, connecting with thousands of fellow changemakers across Nigeria and the world.</p>
               </div>
             </div>
@@ -552,13 +629,13 @@ const Board = () => {
     },
     { 
       name: 'Rtr. Tunmininu Tilewa Akinsuroju', 
-      role: 'Treasurer', 
+      role: 'Membership Director', 
       isLead: false, 
       bio: 'Professional Medical Laboratory Scientist ensuring the club\'s financial integrity and transparent reporting.',
       image: 'https://lh3.googleusercontent.com/d/1A5vVn0UoRR4-c9M8S0DSBx2vsar1qPcV'
     },
     { 
-      name: 'Rtr. Tejumola Tofunmi', 
+      name: 'Rtr. Tejumola Oluwatofunmi', 
       role: 'Membership Director', 
       isLead: false, 
       bio: 'Professional graphics designer and branding expert dedicated to membership development and training.',
@@ -605,8 +682,8 @@ const Board = () => {
     <section id="board" className="py-24 bg-brand-bg border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-12">
         <div className="text-center mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-gold mb-3">Leadership</h2>
-          <h3 className="text-4xl font-extrabold text-rotary-blue tracking-tight italic">The 2025–2026 Board of Directors</h3>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-3">Leadership</h2>
+          <h3 className="text-4xl font-extrabold text-rotaract-cranberry tracking-tight italic">The 2025–2026 Board of Directors</h3>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -617,10 +694,10 @@ const Board = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 * i }}
               viewport={{ once: true, amount: 0.1 }}
-              className="bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border-t-8 border-transparent hover:border-rotaract-gold"
+              className="bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border-t-8 border-transparent hover:border-rotaract-secondary"
             >
               <div className="relative mb-6">
-                <div className="absolute inset-0 bg-rotary-blue/10 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
+                <div className="absolute inset-0 bg-rotaract-cranberry/10 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
                 <img 
                   src={m.image} 
                   alt={m.name} 
@@ -629,7 +706,7 @@ const Board = () => {
                 />
               </div>
               <h4 className="text-xl font-black text-brand-dark mb-1">{m.name}</h4>
-              <p className={`text-xs font-bold uppercase tracking-widest mb-4 px-4 ${m.isLead ? 'text-rotaract-gold' : 'text-rotary-blue'}`}>
+              <p className={`text-xs font-bold uppercase tracking-widest mb-4 px-4 ${m.isLead ? 'text-rotaract-secondary' : 'text-rotaract-cranberry'}`}>
                 {m.role}
               </p>
               <p className="text-xs text-brand-muted leading-relaxed italic px-2">
@@ -656,8 +733,8 @@ const ImpactReport = () => {
   return (
     <section id="impact-report" className="py-24 bg-brand-bg relative overflow-hidden">
       {/* Decorative patterns */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-gold/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rotary-blue/5 blur-[120px] rounded-full -ml-48 -mb-48"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rotaract-cranberry/5 blur-[120px] rounded-full -ml-48 -mb-48"></div>
 
       <div className="max-w-7xl mx-auto px-12 relative z-10">
         <div className="flex flex-col lg:flex-row gap-20 items-start">
@@ -668,29 +745,29 @@ const ImpactReport = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-gold mb-4">Recent Outreach Success</h2>
-              <h3 className="text-5xl md:text-6xl font-black text-rotary-blue mb-8 leading-[1.1] tracking-tighter">
+              <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Recent Outreach Success</h2>
+              <h3 className="text-5xl md:text-6xl font-black text-rotaract-cranberry mb-8 leading-[1.1] tracking-tighter">
                 Diaper a Baby <br />
-                <span className="text-rotaract-gold italic underline decoration-rotary-blue/10 underline-offset-8">Outreach 2024</span>
+                <span className="text-rotaract-secondary italic underline decoration-rotaract-cranberry/10 underline-offset-8">Outreach 2024</span>
               </h3>
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
                 <div className="p-8 bg-white/60 backdrop-blur-sm rounded-[40px] border border-white shadow-sm hover:shadow-md transition-all">
-                  <div className="text-4xl font-black text-rotary-blue">60</div>
+                  <div className="text-4xl font-black text-rotaract-cranberry">60</div>
                   <div className="text-[10px] uppercase font-bold text-gray-400 tracking-widest mt-2 px-1">Beneficiaries</div>
                 </div>
                 <div className="p-8 bg-white/60 backdrop-blur-sm rounded-[40px] border border-white shadow-sm hover:shadow-md transition-all">
-                  <div className="text-4xl font-black text-rotary-blue">15</div>
+                  <div className="text-4xl font-black text-rotaract-cranberry">15</div>
                   <div className="text-[10px] uppercase font-bold text-gray-400 tracking-widest mt-2 px-1">Volunteers</div>
                 </div>
-                <div className="p-8 bg-rotary-blue rounded-[40px] shadow-lg md:col-span-1 col-span-2 flex flex-col justify-center">
-                  <div className="text-xs font-black text-rotaract-gold uppercase tracking-[0.2em] mb-1 italic">Venue</div>
+                <div className="p-8 bg-rotaract-cranberry rounded-[40px] shadow-lg md:col-span-1 col-span-2 flex flex-col justify-center">
+                  <div className="text-xs font-black text-rotaract-secondary uppercase tracking-[0.2em] mb-1 italic">Venue</div>
                   <div className="text-[10px] text-white/90 leading-tight font-medium">Teslim Folarin Compound, Oja Igbo, Ibadan</div>
                 </div>
               </div>
 
               <div className="space-y-8 text-brand-muted leading-relaxed">
-                <div className="relative pl-8 border-l-2 border-rotaract-gold/30">
+                <div className="relative pl-8 border-l-2 border-rotaract-secondary/30">
                   <p className="text-lg font-medium text-brand-dark/80 italic">
                     "This project was aimed at supporting nursing mothers by promoting hygiene and providing essential baby care items."
                   </p>
@@ -700,8 +777,8 @@ const ImpactReport = () => {
                 </div>
                 
                 <div className="bg-white/80 backdrop-blur-md p-10 rounded-[50px] border border-white shadow-sm">
-                  <h4 className="text-sm font-black text-rotary-blue mb-6 uppercase tracking-[0.4em] flex items-center gap-3">
-                    <Heart size={14} className="text-rotaract-gold fill-rotaract-gold" />
+                  <h4 className="text-sm font-black text-rotaract-cranberry mb-6 uppercase tracking-[0.4em] flex items-center gap-3">
+                    <Heart size={14} className="text-rotaract-secondary fill-rotaract-secondary" />
                     Key Activities
                   </h4>
                   <ul className="grid md:grid-cols-2 gap-4">
@@ -712,7 +789,7 @@ const ImpactReport = () => {
                       'Effective Childcare Session'
                     ].map((h, i) => (
                       <li key={i} className="flex items-center gap-4 text-xs font-bold text-brand-dark px-4 py-3 bg-gray-50/50 rounded-2xl">
-                        <CheckCircle2 size={14} className="text-rotaract-gold shrink-0" />
+                        <CheckCircle2 size={14} className="text-rotaract-secondary shrink-0" />
                         {h}
                       </li>
                     ))}
@@ -730,7 +807,7 @@ const ImpactReport = () => {
               viewport={{ once: true }}
               className="space-y-8"
             >
-              <h4 className="text-[10px] font-black text-rotary-blue/50 mb-4 uppercase tracking-[0.6em] text-center lg:text-left">Project Snapshot Gallery</h4>
+              <h4 className="text-[10px] font-black text-rotaract-cranberry/50 mb-4 uppercase tracking-[0.6em] text-center lg:text-left">Project Snapshot Gallery</h4>
               <div className="grid grid-cols-2 gap-4 md:gap-6">
                 {images.map((img, i) => (
                   <motion.div 
@@ -744,8 +821,8 @@ const ImpactReport = () => {
                       className="w-full h-full object-cover object-[50%_15%] transition-transform duration-1000 group-hover:scale-110"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-rotary-blue/90 via-rotary-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8">
-                      <div className="h-1 w-12 bg-rotaract-gold mb-3 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-rotaract-cranberry/90 via-rotaract-cranberry/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8">
+                      <div className="h-1 w-12 bg-rotaract-secondary mb-3 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
                       <p className="text-white text-[10px] font-black uppercase tracking-[0.2em] leading-tight transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">{img.caption}</p>
                     </div>
                   </motion.div>
@@ -753,14 +830,14 @@ const ImpactReport = () => {
               </div>
               
               <div className="mt-12 p-12 bg-white rounded-[60px] border border-gray-100 shadow-xl relative group">
-                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-bg rounded-full -mr-16 -mt-16 group-hover:bg-rotaract-gold/10 transition-colors"></div>
+                 <div className="absolute top-0 right-0 w-32 h-32 bg-brand-bg rounded-full -mr-16 -mt-16 group-hover:bg-rotaract-secondary/10 transition-colors"></div>
                  <div className="flex items-center gap-6 mb-8">
-                    <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center">
-                       <Award size={28} className="text-rotary-blue" />
+                    <div className="w-14 h-14 bg-pink-50 rounded-2xl flex items-center justify-center">
+                       <Award size={28} className="text-rotaract-cranberry" />
                     </div>
                     <div>
-                       <h4 className="text-2xl font-black text-rotary-blue tracking-tight italic">Legacy of Impact</h4>
-                       <p className="text-[10px] font-bold text-rotaract-gold uppercase tracking-widest">Post-Project Reflection</p>
+                       <h4 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic">Legacy of Impact</h4>
+                       <p className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest">Post-Project Reflection</p>
                     </div>
                  </div>
                  <p className="text-sm md:text-base text-brand-muted leading-relaxed font-medium">
@@ -769,9 +846,9 @@ const ImpactReport = () => {
                  <div className="mt-10 flex items-center justify-between">
                     <div className="flex flex-col">
                        <span className="text-[10px] font-black text-gray-300 uppercase tracking-widest">Approved By</span>
-                       <span className="text-sm font-bold text-rotary-blue">Rtr. Popoola Samuel</span>
+                       <span className="text-sm font-bold text-rotaract-cranberry">Rtr. Popoola Samuel</span>
                     </div>
-                    <div className="h-12 w-12 rounded-2xl bg-rotaract-gold flex items-center justify-center shadow-lg transform rotate-6">
+                    <div className="h-12 w-12 rounded-2xl bg-rotaract-secondary flex items-center justify-center shadow-lg transform rotate-6">
                        <p className="text-white font-black text-lg">9126</p>
                     </div>
                  </div>
@@ -791,7 +868,7 @@ const Projects = () => {
     { 
       title: 'Ibadan Hunger Walk', 
       icon: Globe, 
-      color: 'border-rotaract-gold',
+      color: 'border-rotaract-secondary',
       detailed: 'Raising awareness on food insecurity and distributing "Box of Love" relief items to vulnerable families in Molete, Bode, Popoyemoja, and Idi Arere communities.',
       gallery: [
         'https://lh3.googleusercontent.com/d/11YY6Jm2IBcZqdOQDAKlbJHoRTBQlvxZr',
@@ -811,11 +888,11 @@ const Projects = () => {
         'https://lh3.googleusercontent.com/d/1XN2Jp39AE5EeT4TSw44uOLvkYh8wVDGU'
       ]
     },
-    { 
-      title: 'Polio Eradication', 
-      icon: Activity, 
-      color: 'border-rotary-blue',
-      detailed: 'Sensitizing 200+ traders at Aleshinloye Market on immunization and empowering women with economic support tools during World Polio Day 2025.',
+      { 
+        title: 'Polio Eradication', 
+        icon: Activity, 
+        color: 'border-rotaract-secondary',
+        detailed: 'Sensitizing 200+ traders at Aleshinloye Market on immunization and empowering women with economic support tools during World Polio Day 2025.',
       gallery: [
         'https://lh3.googleusercontent.com/d/14RKp30I8hJaOuYfI8uGKl_CRmHlWWf0I',
         'https://lh3.googleusercontent.com/d/19C06QHm2-8955cgEGQUvll-Viv5p_VCM',
@@ -832,7 +909,7 @@ const Projects = () => {
     { 
       title: 'Pad a Girl Child', 
       icon: GraduationCap, 
-      color: 'border-rotaract-gold',
+      color: 'border-rotaract-secondary',
       detailed: 'Promoting menstrual hygiene awareness and health education for secondary school girls to encourage attendance and self-confidence.',
       gallery: [
         'https://lh3.googleusercontent.com/d/1QT3PE1PnAatMEmLLdHOUQ1AI9nwPiva0',
@@ -844,11 +921,11 @@ const Projects = () => {
         'https://lh3.googleusercontent.com/d/1roizUOw36lfVIWHsZXhaQ13RBiUKw2YN'
       ]
     },
-    { 
-      title: 'Education Outreach', 
-      icon: BookOpen, 
-      color: 'border-rotary-blue',
-      detailed: 'Menstrual health and career education for secondary school girls through our "Pad a Girl Child" initiative, impacting over 150 students.',
+      { 
+        title: 'Education Outreach', 
+        icon: BookOpen, 
+        color: 'border-rotaract-secondary',
+        detailed: 'Menstrual health and career education for secondary school girls through our "Pad a Girl Child" initiative, impacting over 150 students.',
       gallery: [
         'https://lh3.googleusercontent.com/d/12NbYW8NLtNp_Is56140YEBllkd3ItqSV',
         'https://lh3.googleusercontent.com/d/1VggVqeYVXTDxhivhbAsChx6qSul36EdL',
@@ -865,7 +942,7 @@ const Projects = () => {
     { 
       title: 'Peace Advocacy', 
       icon: Heart, 
-      color: 'border-rotaract-gold',
+      color: 'border-rotaract-secondary',
       detailed: 'Community advocacy walk from Dugbe to Mokola promoting peace, unity, and conflict prevention through constructive dialogue and awareness.',
       gallery: [
         'https://lh3.googleusercontent.com/d/1-acaJy0AFFRSvfVTzSRRqQedm4QtyoOV',
@@ -875,11 +952,11 @@ const Projects = () => {
         'https://lh3.googleusercontent.com/d/1T0zjyWGI7wd9ixMr6BP8EepYot3pVJ7S'
       ]
     },
-    { 
-      title: 'Vocational Support', 
-      icon: Zap, 
-      color: 'border-rotary-blue',
-      detailed: 'We organize quarterly skills-acquisition workshops for local artisans, teaching financial literacy and digital marketing.',
+      { 
+        title: 'Vocational Support', 
+        icon: Zap, 
+        color: 'border-rotaract-secondary',
+        detailed: 'We organize quarterly skills-acquisition workshops for local artisans, teaching financial literacy and digital marketing.',
       gallery: [
         'https://lh3.googleusercontent.com/d/1iSw2Xih87ejFc7OB39Wke9NT1ryCh1ZD',
         'https://lh3.googleusercontent.com/d/1Jui0otzszP7J36JAMAJHf-0lNJoSiRRD',
@@ -910,7 +987,7 @@ const Projects = () => {
   return (
     <section id="projects" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-gold mb-10 text-center md:text-left">Impact in Action</h2>
+        <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-10 text-center md:text-left">Impact in Action</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
           {projects.map((p, i) => (
             <motion.div 
@@ -923,17 +1000,17 @@ const Projects = () => {
               className={`bg-brand-bg p-8 md:p-10 rounded-[40px] border-l-8 ${p.color} shadow-sm group hover:shadow-md transition-all flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left ${p.gallery ? 'cursor-pointer' : ''}`}
             >
               <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <p.icon className="text-rotary-blue" size={32} />
+                <p.icon className="text-rotaract-cranberry" size={32} />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
-                  <h3 className="text-2xl font-black text-rotary-blue tracking-tight italic">{p.title}</h3>
-                  {p.gallery && <div className="text-[10px] font-black bg-rotaract-gold text-white px-3 py-1 rounded-full uppercase tracking-widest not-italic">Gallery</div>}
+                  <h3 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic">{p.title}</h3>
+                  {p.gallery && <div className="text-[10px] font-black bg-rotaract-secondary text-white px-3 py-1 rounded-full uppercase tracking-widest not-italic">Gallery</div>}
                 </div>
                 <p className="text-sm lg:text-base text-brand-muted leading-relaxed font-medium">
                   {p.detailed}
                 </p>
-                {p.gallery && <p className="mt-4 text-[10px] font-black text-rotaract-gold uppercase tracking-widest group-hover:underline">Click to view project photos →</p>}
+                {p.gallery && <p className="mt-4 text-[10px] font-black text-rotaract-secondary uppercase tracking-widest group-hover:underline">Click to view project photos →</p>}
               </div>
             </motion.div>
           ))}
@@ -946,11 +1023,11 @@ const Projects = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-rotary-blue/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-12"
+            className="fixed inset-0 z-[100] bg-rotaract-cranberry/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-12"
           >
             <button 
               onClick={() => setActiveGallery(null)}
-              className="absolute top-8 right-8 text-white hover:text-rotaract-gold transition-colors p-2"
+              className="absolute top-8 right-8 text-white hover:text-rotaract-secondary transition-colors p-2"
             >
               <X size={40} />
             </button>
@@ -958,7 +1035,7 @@ const Projects = () => {
             <div className="relative w-full max-w-5xl aspect-[4/3] md:aspect-video flex items-center justify-center">
               <button 
                 onClick={(e) => { e.stopPropagation(); prevImg(); }}
-                className="absolute left-0 md:-left-20 z-10 text-white hover:text-rotaract-gold transition-all transform hover:scale-110 p-4"
+                className="absolute left-0 md:-left-20 z-10 text-white hover:text-rotaract-secondary transition-all transform hover:scale-110 p-4"
               >
                 <ChevronLeft size={48} />
               </button>
@@ -979,7 +1056,7 @@ const Projects = () => {
                   {activeGallery.map((_, idx) => (
                     <div 
                       key={idx} 
-                      className={`h-1.5 transition-all duration-300 rounded-full ${idx === currentImgIndex ? 'w-8 bg-rotaract-gold' : 'w-2 bg-white/30'}`}
+                      className={`h-1.5 transition-all duration-300 rounded-full ${idx === currentImgIndex ? 'w-8 bg-rotaract-secondary' : 'w-2 bg-white/30'}`}
                     ></div>
                   ))}
                 </div>
@@ -987,7 +1064,7 @@ const Projects = () => {
 
               <button 
                 onClick={(e) => { e.stopPropagation(); nextImg(); }}
-                className="absolute right-0 md:-right-20 z-10 text-white hover:text-rotaract-gold transition-all transform hover:scale-110 p-4"
+                className="absolute right-0 md:-right-20 z-10 text-white hover:text-rotaract-secondary transition-all transform hover:scale-110 p-4"
               >
                 <ChevronRight size={48} />
               </button>
@@ -1023,10 +1100,10 @@ const ClubGallery = () => {
       <div className="max-w-7xl mx-auto px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-gold mb-4">Our Fellowship</h2>
-            <h3 className="text-4xl md:text-5xl font-black text-rotary-blue leading-tight tracking-tighter">
+            <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Our Fellowship</h2>
+            <h3 className="text-4xl md:text-5xl font-black text-rotaract-cranberry leading-tight tracking-tighter">
               Moments of Service <br />
-              <span className="text-rotaract-gold italic">Captured in Time</span>
+              <span className="text-rotaract-secondary italic">Captured in Time</span>
             </h3>
           </div>
           <div className="hidden md:block">
@@ -1054,7 +1131,7 @@ const ClubGallery = () => {
                 referrerPolicy="no-referrer"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-rotary-blue/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+              <div className="absolute inset-0 bg-rotaract-secondary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
               <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-2 group-hover:translate-y-0">
                 <div className="w-1 h-1 bg-white rounded-full"></div>
               </div>
@@ -1066,69 +1143,332 @@ const ClubGallery = () => {
   );
 };
 
-const Events = () => {
-  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
-  
-  const events: Event[] = [
-    { 
-      month: 'MAY', 
-      day: '10', 
-      title: 'Club Strategic Meeting', 
-      lead: 'Rtr. King Praise',
-      time: '4:00 PM - 6:00 PM',
-      location: 'Jogor Centre, Ibadan',
-      description: 'Our monthly general assembly to discuss administrative updates, fiscal reports, and finalize planning for our upcoming "Educate a Girl" project.'
-    },
-    { 
-      month: 'MAY', 
-      day: '24', 
-      title: 'Joint Fellowship with Selected Rotary Clubs', 
-      lead: 'Rtr. Risqat',
-      time: '6:30 PM - 9:00 PM',
-      location: 'Premier Hotel, Ibadan',
-      description: 'A networking and cultural exchange evening with Rotaractors from District 9126. Expect keynote speakers on leadership and local social impact.'
-    },
-    { 
-      month: 'JUN', 
-      day: '13', 
-      title: 'Service Outreach: Omi Adio', 
-      lead: 'Rtr. Toffy',
-      time: '9:00 AM - 3:00 PM',
-      location: 'Omi Adio Primary School',
-      description: 'Hands-on community project involving the renovation of classroom facilities and a vocational workshop for adult residents of the Omi Adio settlement.'
-    },
+const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
+  const images = [
+    'https://lh3.googleusercontent.com/d/1r63rxdXn5eA27lxVWITnP8GKyxlD3WiT',
+    'https://lh3.googleusercontent.com/d/1ePjhCgAG6CAEnT8V78rHh9gbimuJff9E',
+    'https://lh3.googleusercontent.com/d/1KR1CJoT6vPl1u4xcAjgjw2dikIzJP8bn',
+    'https://lh3.googleusercontent.com/d/1p5kDJATK3OzXz8iEGpHIWzZ4OCR7wcKs',
+    'https://lh3.googleusercontent.com/d/1xp2g5B3I5tma4__G_iFZuT86Eu6DsKqZ',
+    'https://lh3.googleusercontent.com/d/1iluekjIHzQfcBRYHtv2zemwReWggBExT',
+    'https://lh3.googleusercontent.com/d/1hBaM5XqwuIIM0D2z-5MeCZ5jGd0jnapT',
+    'https://lh3.googleusercontent.com/d/1QOYN4MR1077V-thbON23VxsRj--CWlAW',
+    'https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB',
+    'https://lh3.googleusercontent.com/d/1qXY2J9B5WFPI5MdCYnhR8rx2864hAJsi'
   ];
 
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Filter events dynamically
+  const upcomingEvents = EVENTS.filter(e => !isPastEvent(e.month, e.day));
+  const pastEventsReport = EVENTS.filter(e => isPastEvent(e.month, e.day));
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const { db, collection, addDoc, serverTimestamp, handleFirestoreError, OperationType } = await import('./firebase');
+      const path = 'newsletter_subscribers';
+      try {
+        await addDoc(collection(db, path), {
+          email: email,
+          subscribedAt: serverTimestamp()
+        });
+        setSubscribed(true);
+      } catch (err) {
+        handleFirestoreError(err, OperationType.WRITE, path);
+      }
+    } catch (err) {
+      console.error('Failed to subscribe:', err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="pt-32 pb-24 min-h-screen bg-white">
+      <div className="max-w-7xl mx-auto px-6 md:px-12">
+        
+        {/* Blog Header */}
+        <div className="mb-20 text-center lg:text-left">
+          <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Official Blog</h2>
+          <h3 className="text-4xl md:text-6xl font-black text-rotaract-cranberry tracking-tighter italic leading-tight">
+            Fellowship Tales & <br />
+            <span className="text-rotaract-secondary">Future Impact</span>
+          </h3>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
+          {/* Main Content: Past Event Report */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-4 mb-8">
+              <span className="h-px w-8 bg-rotaract-secondary"></span>
+              <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-secondary">Past Events: Meeting Report</h4>
+            </div>
+
+            <motion.div
+               initial={{ opacity: 0, y: 20 }}
+               animate={{ opacity: 1, y: 0 }}
+               className="mb-12"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <span className="text-[10px] font-black bg-rotaract-cranberry text-white px-3 py-1 rounded-full uppercase tracking-[0.2em]">Keynote Session</span>
+                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">May 10, 2026</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl font-black text-brand-dark leading-tight mb-8 tracking-tighter italic">
+                Youth at the Forefront of Change: <br />
+                <span className="text-rotaract-cranberry">An Evening with Rtn. Kunle Awotiku</span>
+              </h1>
+
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mb-12 rounded-[30px] md:rounded-[40px] overflow-hidden shadow-2xl border-4 border-white"
+              >
+                <img 
+                  src="https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB" 
+                  alt="Fellowship Lead" 
+                  className="w-full h-[250px] sm:h-[350px] md:h-[400px] object-cover object-top"
+                  referrerPolicy="no-referrer"
+                />
+              </motion.div>
+              
+              <div className="flex items-center gap-4 mb-12 p-6 bg-brand-bg rounded-3xl border border-gray-100">
+                <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-rotaract-cranberry/20 flex items-center justify-center shrink-0">
+                   <img 
+                     src="https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq" 
+                     className="w-full h-full object-cover" 
+                     alt="Rtn. Kunle Awotiku"
+                     referrerPolicy="no-referrer"
+                   />
+                </div>
+                <div>
+                  <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest">Guest Speaker</div>
+                  <div className="text-xl font-black text-brand-dark">Rtn. Kunle Awotiku</div>
+                </div>
+              </div>
+            </motion.div>
+
+            <article className="prose prose-lg max-w-none text-brand-muted font-medium leading-relaxed mb-16">
+              <p className="text-xl text-brand-dark font-bold italic mb-8 border-l-4 border-rotaract-secondary pl-6">
+                "The energy of the youth is the engine of societal transformation."
+              </p>
+              <p className="mb-6">
+                Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.
+              </p>
+              <p className="mb-6">
+                The session, titled "Youth at the Forefront of Change," challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.
+              </p>
+              
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-12">
+                {images.map((url, i) => (
+                  <motion.div 
+                    key={i}
+                    whileHover={{ scale: 1.02 }}
+                    className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white"
+                  >
+                    <img src={url} alt={`Meeting moment ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
+                  </motion.div>
+                ))}
+              </div>
+
+              <p className="mb-8">
+                Members engaged in a robust Q&A session, discussing strategies for membership retention and impactful project execution in the current economic climate of Ibadan.
+              </p>
+              
+              <div className="bg-rotaract-cranberry text-white p-8 md:p-12 rounded-[30px] md:rounded-[40px] shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                <h3 className="text-2xl font-black mb-4 italic">Catch the Highlights</h3>
+                <p className="text-white/80 text-sm mb-6 max-w-md">We shared the key takeaways and energetic moments of this meeting on our Instagram page. Don't miss out on the video reels!</p>
+                <a 
+                  href="https://www.instagram.com/p/DYK4_gMChPW/" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 bg-white text-rotaract-cranberry px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg text-center"
+                >
+                  <Instagram size={18} /> View Post on Instagram
+                </a>
+              </div>
+            </article>
+
+            {/* Newsletter Section */}
+            <section className="bg-rotaract-secondary p-8 md:p-12 rounded-[30px] md:rounded-[50px] text-white text-center shadow-xl">
+              <h2 className="text-2xl font-black mb-4 italic text-white">Stay in the Fellowship</h2>
+              <p className="text-white/70 text-sm mb-8 max-w-sm mx-auto font-medium">Subscribe to our monthly newsletter to get project updates, fellowship invitations, and leadership tips directly in your inbox.</p>
+              
+              {subscribed ? (
+                <motion.div 
+                  initial={{ scale: 0.8, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="bg-white/20 p-6 rounded-2xl border border-white/30"
+                >
+                   <CheckCircle2 className="mx-auto mb-2 text-white" />
+                   <p className="text-lg font-black italic text-white">Successfully Subscribed!</p>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleNewsletterSubmit} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                  <input 
+                    type="email" 
+                    placeholder="your.email@example.com" 
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 placeholder:text-white/40 focus:outline-none focus:bg-white/20 transition-all text-white font-bold text-sm md:text-base"
+                  />
+                  <button 
+                    disabled={submitting}
+                    className="bg-rotaract-cranberry px-8 py-4 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-white hover:text-rotaract-cranberry transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                  >
+                    {submitting ? 'Subscribing...' : 'Subscribe'}
+                  </button>
+                </form>
+              )}
+            </section>
+          </div>
+
+          {/* Sidebar: Upcoming Events */}
+          <aside className="lg:border-l lg:border-gray-100 lg:pl-12">
+            <div className="sticky top-40">
+              <div className="flex items-center gap-4 mb-8">
+                <span className="h-px w-8 bg-rotaract-cranberry"></span>
+                <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-cranberry">Upcoming Events</h4>
+              </div>
+
+              <div className="space-y-6">
+                {upcomingEvents.map((e, i) => (
+                  <motion.div 
+                    key={i}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: i * 0.1 }}
+                    className="group"
+                  >
+                    <div className="flex items-start gap-4 p-6 rounded-3xl bg-brand-bg border border-transparent hover:border-rotaract-secondary hover:bg-white hover:shadow-xl transition-all cursor-pointer">
+                      <div className="flex-shrink-0 w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
+                        <span className="text-[8px] uppercase font-bold tracking-tighter">{e.month}</span>
+                        <span className="text-xl font-black leading-none">{e.day}</span>
+                      </div>
+                      <div>
+                        <h5 className="text-sm font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic mb-2">{e.title}</h5>
+                        <div className="flex flex-col gap-1">
+                          <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
+                            <Clock size={10} className="text-rotaract-secondary" /> {e.time}
+                          </div>
+                          <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
+                            <MapPin size={10} className="text-rotaract-secondary" /> {e.location}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="mt-12 p-8 bg-rotaract-cranberry/5 rounded-3xl border border-rotaract-cranberry/10">
+                <h4 className="text-xs font-black text-rotaract-cranberry uppercase tracking-widest mb-4 italic">Next General Meeting</h4>
+                <p className="text-sm text-brand-muted mb-6 leading-relaxed">
+                  Join us for our next planning session. Your ideas drive our impact.
+                </p>
+                <a 
+                  href="https://wa.me/2347040430580"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-rotaract-cranberry text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest shadow-lg hover:scale-105 transition-all text-center block"
+                >
+                  Contact Secretary
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
+  const [selectedEvent, setSelectedEvent] = useState<Event | null>(null);
+  const upcomingEvents = EVENTS.filter(e => !isPastEvent(e.month, e.day));
+  const pastEvents = EVENTS.filter(e => isPastEvent(e.month, e.day));
+  
   return (
     <section id="events" className="py-24 bg-brand-bg">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-baseline lg:items-start gap-12 lg:gap-20">
           <div className="w-full lg:w-1/3 text-center lg:text-left">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-gold mb-4">The Calendar</h2>
-            <h3 className="text-4xl font-extrabold text-rotary-blue mb-6 tracking-tight italic">Join the Fellowship</h3>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-4">The Calendar</h2>
+            <h3 className="text-4xl font-extrabold text-rotaract-cranberry mb-6 tracking-tight italic">Join the Fellowship</h3>
             <p className="text-sm text-brand-muted leading-relaxed font-medium max-w-sm mx-auto lg:mx-0">We meet regularly and serve passionately. Click an event to learn more about how you can participate.</p>
+            <button 
+              onClick={() => setView('blog')}
+              className="mt-8 text-rotaract-cranberry font-black uppercase tracking-widest text-xs flex items-center gap-2 hover:gap-4 transition-all mx-auto lg:mx-0"
+            >
+              Read Meeting Reports <ChevronRight size={14} />
+            </button>
           </div>
-          <div className="w-full lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {events.map((e, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.1 }}
-                viewport={{ once: true }}
-                onClick={() => setSelectedEvent(e)}
-                className="flex items-center gap-6 p-4 rounded-[28px] bg-white border border-gray-100 hover:shadow-xl transition-all group cursor-pointer"
-              >
-                <div className="flex-shrink-0 w-16 h-16 bg-blue-50 rounded-2xl flex flex-col items-center justify-center text-rotary-blue group-hover:bg-rotary-blue group-hover:text-white transition-all transform group-hover:scale-105">
-                  <span className="text-[10px] uppercase font-bold tracking-tighter">{e.month}</span>
-                  <span className="text-2xl font-black leading-none">{e.day}</span>
+          
+          <div className="w-full lg:w-2/3 space-y-12">
+            {/* Upcoming Section */}
+            {upcomingEvents.length > 0 && (
+              <div>
+                <div className="flex items-center gap-4 mb-6">
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-rotaract-cranberry">Upcoming Events</h4>
+                  <div className="h-px flex-1 bg-rotaract-cranberry/10"></div>
                 </div>
-                <div>
-                  <div className="text-base font-black text-brand-dark group-hover:text-rotaract-gold transition-colors italic">{e.title}</div>
-                  <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Lead: {e.lead}</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {upcomingEvents.map((e, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      onClick={() => setSelectedEvent(e)}
+                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white border border-gray-100 hover:shadow-xl transition-all group cursor-pointer"
+                    >
+                      <div className="flex-shrink-0 w-16 h-16 bg-pink-50 rounded-2xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all transform group-hover:scale-105">
+                        <span className="text-[10px] uppercase font-bold tracking-tighter">{e.month}</span>
+                        <span className="text-2xl font-black leading-none">{e.day}</span>
+                      </div>
+                      <div>
+                        <div className="text-base font-black text-brand-dark group-hover:text-rotaract-secondary transition-colors italic">{e.title}</div>
+                        <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Lead: {e.lead}</div>
+                      </div>
+                    </motion.div>
+                  ))}
                 </div>
-              </motion.div>
-            ))}
+              </div>
+            )}
+
+            {/* Past Section */}
+            {pastEvents.length > 0 && (
+              <div>
+                <div className="flex items-center gap-4 mb-6">
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-300">Recently Passed</h4>
+                  <div className="h-px flex-1 bg-gray-100"></div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {pastEvents.map((e, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      onClick={() => setSelectedEvent(e)}
+                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white/50 border border-transparent hover:bg-white hover:shadow-lg transition-all group cursor-pointer grayscale opacity-70 hover:grayscale-0 hover:opacity-100"
+                    >
+                      <div className="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-2xl flex flex-col items-center justify-center text-gray-400 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
+                        <span className="text-[10px] uppercase font-bold tracking-tighter">{e.month}</span>
+                        <span className="text-2xl font-black leading-none">{e.day}</span>
+                      </div>
+                      <div>
+                        <div className="text-base font-black text-gray-400 group-hover:text-brand-dark transition-colors italic line-through decoration-rotaract-secondary/20">{e.title}</div>
+                        <div className="text-[10px] text-gray-300 font-bold uppercase tracking-widest mt-1 italic">Event Concluded</div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -1139,28 +1479,123 @@ const Events = () => {
 };
 
 const JoinUs = () => {
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const mailtoLink = `mailto:racibadan.ringroad@gmail.com?subject=Join Us Inquiry from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0APhone: ${formData.phone}%0D%0AMessage: ${formData.message}`;
+    window.location.href = mailtoLink;
+    setSubmitted(true);
+  };
+
   return (
-    <section id="join" className="py-16 bg-white">
-      <div className="max-w-7xl mx-auto px-12">
-        <div className="bg-brand-dark rounded-[48px] p-16 text-white text-center shadow-2xl relative overflow-hidden flex flex-col md:row items-center justify-between gap-12">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-rotaract-gold/30 -mr-32 -mt-32 rounded-full blur-[80px]"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-rotary-blue/30 -ml-32 -mb-32 rounded-full blur-[80px]"></div>
-          
-          <div className="text-left md:w-3/5 relative z-10">
-            <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-rotaract-gold mb-4">Be the Change</h2>
-            <h3 className="text-4xl md:text-5xl font-black mb-6 tracking-tighter leading-tight">Every Hand Joined <br /><span className="text-rotaract-gold italic">Strengthens our Ibadan.</span></h3>
-            <p className="text-base text-gray-400 leading-relaxed font-light">Join our fellowship of young leaders dedicated to service, integrity, and sustainable impact. Your presence makes our collective voice louder.</p>
-          </div>
-          
-          <div className="flex flex-col sm:flex-row gap-6 w-full md:w-auto relative z-10">
-            <a 
-              href="https://wa.me/2347033604513" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="bg-rotaract-gold text-white px-12 py-5 rounded-full font-black text-lg shadow-xl hover:bg-[#e09818] transition-all transform hover:-translate-y-1 block"
-            >
-              Join Us Now
-            </a>
+    <section id="join" className="py-24 bg-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rotaract-cranberry/5 blur-[120px] rounded-full -ml-48 -mb-48"></div>
+      
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div className="bg-brand-dark rounded-[60px] p-8 md:p-20 text-white shadow-2xl relative overflow-hidden">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-6">Be the Change</h2>
+              <h3 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter leading-tight italic">
+                Every Hand Joined <br />
+                <span className="text-rotaract-secondary">Strengthens Ibadan.</span>
+              </h3>
+              <p className="text-lg text-gray-400 mb-10 leading-relaxed font-light">
+                Join our fellowship of young leaders dedicated to service, integrity, and sustainable impact. Your presence makes our collective voice louder.
+              </p>
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary">
+                    <Mail size={20} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Email Us</div>
+                    <div className="text-sm font-bold">racibadan.ringroad@gmail.com</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary">
+                    <Phone size={20} />
+                  </div>
+                  <div>
+                    <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Call / WhatsApp</div>
+                    <div className="text-sm font-bold">+234 703 360 4513</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-[40px] p-8 md:p-12 text-brand-dark shadow-inner">
+              {submitted ? (
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="text-center py-12"
+                >
+                  <div className="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <CheckCircle2 size={40} />
+                  </div>
+                  <h4 className="text-2xl font-black mb-2 italic">Ready to Serve!</h4>
+                  <p className="text-brand-muted text-sm px-4">Your application has been initiated. If your email client didn't open, please email us directly.</p>
+                  <button 
+                    onClick={() => setSubmitted(false)}
+                    className="mt-8 text-rotaract-cranberry font-black uppercase tracking-[0.2em] text-xs hover:underline"
+                  >
+                    Send Another message
+                  </button>
+                </motion.div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Full Name</label>
+                      <input 
+                        type="text" 
+                        required
+                        className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                        value={formData.name}
+                        onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Email Address</label>
+                      <input 
+                        type="email" 
+                        required
+                        className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                        value={formData.email}
+                        onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Phone Number</label>
+                    <input 
+                      type="tel" 
+                      required
+                      className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Message / Why Join?</label>
+                    <textarea 
+                      rows={4}
+                      className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary resize-none"
+                      value={formData.message}
+                      onChange={(e) => setFormData({...formData, message: e.target.value})}
+                    ></textarea>
+                  </div>
+                  <button className="w-full bg-rotaract-cranberry text-white py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-xl hover:scale-[1.02] transition-all mt-4">
+                    Send Membership Inquiry
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -1168,48 +1603,50 @@ const JoinUs = () => {
   );
 };
 
-const Footer = () => {
+const InstagramFeed = () => {
+  return null;
+};
+
+const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   return (
     <footer className="bg-white py-16 border-t border-gray-100">
       <div className="max-w-7xl mx-auto px-12">
         <div className="flex flex-col md:row justify-between items-center gap-12 mb-16">
           <div className="text-center md:text-left relative">
-            <div className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-gold hidden md:block rounded-full opacity-50"></div>
-            <h3 className="text-2xl md:text-3xl font-black text-rotary-blue tracking-tighter leading-tight mb-2">
+            <button onClick={() => setView('home')} className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-secondary hidden md:block rounded-full opacity-50 cursor-pointer"></button>
+            <h3 className="text-2xl md:text-3xl font-black text-rotaract-cranberry tracking-tighter leading-tight mb-2">
               Rotaract Club Of <br />
-              <span className="text-rotaract-gold italic">Ibadan Ring Road</span>
+              <span className="text-rotaract-secondary italic">Ibadan Ring Road</span>
             </h3>
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
               <span className="w-8 h-px bg-gray-200 hidden md:block"></span>
               Service Above Self
             </p>
             <p className="text-[10px] font-black text-black uppercase tracking-[0.4em] flex items-center justify-center md:justify-start gap-2 mt-4">
-              <MapPin size={10} className="text-rotaract-gold" />
-              Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.
+              <MapPin size={10} className="text-rotaract-secondary" />
+              Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.
             </p>
           </div>
-
-          <div className="flex gap-6">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-brand-bg flex items-center justify-center text-brand-dark hover:bg-rotaract-gold hover:text-white transition-all transform hover:-translate-y-1 shadow-sm">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-brand-muted">
+            <button onClick={() => setView('home')} className="hover:text-rotaract-cranberry transition-colors">Home</button>
+            <button onClick={() => setView('blog')} className="hover:text-rotaract-cranberry transition-colors">Blog</button>
+            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-cranberry transition-colors">Join Us</a>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center text-rotaract-cranberry hover:bg-rotaract-cranberry hover:text-white transition-all shadow-sm">
               <Instagram size={20} />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-brand-bg flex items-center justify-center text-brand-dark hover:bg-rotaract-gold hover:text-white transition-all transform hover:-translate-y-1 shadow-sm">
-              <Linkedin size={20} />
-            </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-brand-bg flex items-center justify-center text-brand-dark hover:bg-rotaract-gold hover:text-white transition-all transform hover:-translate-y-1 shadow-sm">
-              <Twitter size={20} />
-            </a>
-            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="w-12 h-12 rounded-full bg-brand-bg flex items-center justify-center text-brand-dark hover:bg-rotaract-gold hover:text-white transition-all transform hover:-translate-y-1 shadow-sm">
-              <MessageSquare size={20} />
+            <a href="mailto:kingpraise15@gmail.com" className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-rotaract-cranberry hover:bg-rotaract-cranberry hover:text-white transition-all shadow-sm">
+              <Mail size={20} />
             </a>
           </div>
         </div>
 
         <div className="flex flex-col md:row justify-between items-center gap-6 text-[10px] text-black font-bold uppercase tracking-[0.2em] border-t border-gray-50 pt-12">
           <div>© 2026 Rotaract Club Of Ibadan Ring Road. District 9126</div>
-          <div className="flex items-center gap-2 text-rotary-blue">
-            <span className="w-1.5 h-1.5 bg-rotaract-gold rounded-full shadow-[0_0_8px_#F7A81B]"></span>
-            Partner with Rotary International
+          <div className="flex items-center gap-2 text-rotaract-cranberry">
+            <span className="w-1.5 h-1.5 bg-rotaract-secondary rounded-full shadow-[0_0_8px_#1E293B]"></span>
+            Developed by Code Dynasty
           </div>
         </div>
       </div>
@@ -1218,6 +1655,7 @@ const Footer = () => {
 };
 
 export default function App() {
+  const [view, setView] = useState<'home' | 'blog'>('home');
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -1225,29 +1663,40 @@ export default function App() {
     restDelta: 0.001
   });
 
+  // Scroll to top when view changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [view]);
+
   return (
     <div className="font-sans text-brand-dark bg-white subpixel-antialiased">
       <motion.div 
-        className="fixed top-0 left-0 right-0 h-1.5 bg-rotaract-gold z-[100] origin-left shadow-[0_0_15px_#F7A81B]"
+        className="fixed top-0 left-0 right-0 h-1.5 bg-rotaract-secondary z-[100] origin-left shadow-[0_0_15px_#1E293B]"
         style={{ scaleX }}
       />
       
-      <Navbar />
+      <Navbar setView={setView} currentView={view} />
       
       <main>
-        <Hero />
-        <Impact />
-        <YearTheme />
-        <About />
-        <Board />
-        <ImpactReport />
-        <Projects />
-        <ClubGallery />
-        <Events />
-        <JoinUs />
+        {view === 'home' ? (
+          <>
+            <Hero setView={setView} />
+            <Impact />
+            <YearTheme />
+            <About />
+            <Board />
+            <ImpactReport />
+            <Projects />
+            <ClubGallery />
+            <Events setView={setView} />
+            <JoinUs />
+          </>
+        ) : (
+          <Blog setView={setView} />
+        )}
       </main>
 
-      <Footer />
+      <Footer setView={setView} />
     </div>
   );
 }
