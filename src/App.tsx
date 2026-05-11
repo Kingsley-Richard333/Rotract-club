@@ -43,6 +43,23 @@ interface Event {
   description: string;
 }
 
+interface BlogPost {
+  id: string;
+  category: string;
+  date: string;
+  title: string;
+  image: string;
+  author: {
+    name: string;
+    role: string;
+    image: string;
+  };
+  content: string[];
+  quote?: string;
+  gallery?: string[];
+  instagramUrl?: string;
+}
+
 // --- Components ---
 
 // --- Constants ---
@@ -77,6 +94,71 @@ const EVENTS: Event[] = [
     location: 'Omi Adio Primary School',
     description: 'Hands-on community project involving the renovation of classroom facilities and a vocational workshop for adult residents of the Omi Adio settlement.'
   },
+];
+
+const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'diaper-drive-2025',
+    category: 'Service Project',
+    date: 'July 28, 2025',
+    title: 'Rotaract Club of Ibadan Ring Road Lights up Oja-Igbo Community with Diaper Drive Project',
+    image: 'https://lh3.googleusercontent.com/d/1MU-MwzJF8lQ3lxoInnl8YAnYeOiPm0fz',
+    author: {
+      name: 'Rtr. Popoola Samuel',
+      role: 'President',
+      image: 'https://lh3.googleusercontent.com/d/1KaCnXu6se4o7ojq5Jj-WTYUhQpUm6mML'
+    },
+    content: [
+      "In a heartwarming display of service and compassion and an effort to promote maternal and child health, the Rotaract Club of Ibadan Ring-Road (CB) recently brought joy and relief to nursing mothers by providing essential baby care items while empowering mothers with practical childcare knowledge.",
+      "The project held on Saturday 26th of July, 2025, at Teslim Folarin Compound in Kosodo Community, Oja Igbo, Ibadan, aimed to support nursing mothers by providing essential baby care items, promoting hygiene practices, and offering educational sessions on effective child care practices.",
+      "The project saw the active participation of dedicated volunteers and members who worked tirelessly to ensure its success. The team impacted over 60 nursing mothers and pregnant women from the Oja Igbo community. The project aims to improve hygiene management among nursing mothers, sensitize them on effective child care practices, and provide them with basic sanitary and baby care materials such as diapers, soaps, and toiletries.",
+      "The ‘Diaper a Baby Outreach’ featured engaging activities such as a hygiene management talk to educate mothers on best practices, the distribution of diapers to alleviate caregiving burdens, the distribution of toiletries to ensure proper hygiene, and the provision of liquid soaps to promote cleanliness and sanitation.",
+      "The outreach made a significant impact on the lives of the beneficiaries by equipping them with knowledge and resources to better care for their babies. It also fostered a strong bond between the Rotaract Club of Ibadan Ring Road and the Kosodo community. The heartfelt appreciation of the beneficiaries towards the organizers, donors, and supporters highlighted the positive effect of the project on the community.",
+      "Several nursing mothers expressed their gratitude for the support and resources provided, emphasizing the difference the diapers, toiletries, and liquid soaps would make in their daily caregiving routines. They praised the hygiene management talk for its informative and empowering content, acknowledging the Rotaract Club’s dedication to their well-being and that of their children.",
+      "The President of the Rotaract Club of Ibadan RingRoad Rtr Popoola Olalekan Samuel commended the team for the successful execution of the outreach, emphasizing the club’s commitment to improving maternal and child health in the community. Expressing pride in the impactful work done, Popoola Samuel thanked the volunteers, donors, and community members for their support and contributions, calling for continued collaboration to further enhance the well-being of residents.",
+      "In conclusion, the ‘Diaper a Baby Outreach’ exemplified the power of community engagement and support in promoting health and well-being. By empowering mothers and nurturing futures, the Rotaract Club of Ibadan RingRoad has demonstrated its dedication to making a positive difference in the lives of those in need."
+    ],
+    quote: "The energy of our volunteers and the smiles of the mothers we served remind us why 'Service Above Self' is our guiding light.",
+    gallery: [
+      'https://lh3.googleusercontent.com/d/1wZTZjLEB9ciOWnbTQfq5gyY4RPlrI-T6',
+      'https://lh3.googleusercontent.com/d/1txgEebOsTPfXneK9MCkS8M2dZfSKLoYm',
+      'https://lh3.googleusercontent.com/d/1gcgc_h57shOraqsRY0ov6k2nDE-Uk4ZL',
+      'https://lh3.googleusercontent.com/d/1-CagTBjgAwS1OgqET_vnOJRobtGzijpZ',
+      'https://lh3.googleusercontent.com/d/1gR37pPQUCql7v9wHlq1CTH4flNjbmOT5',
+      'https://lh3.googleusercontent.com/d/1MU-MwzJF8lQ3lxoInnl8YAnYeOiPm0fz',
+    ]
+  },
+  {
+    id: 'kunle-awotiku-2026',
+    category: 'Keynote Session',
+    date: 'May 10, 2026',
+    title: 'Youth at the Forefront of Change: An Evening with Rtn. Dr. Kunle Awotiku',
+    image: 'https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB',
+    author: {
+      name: 'Rtn. Dr. Kunle Awotiku',
+      role: 'Guest Speaker',
+      image: 'https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq'
+    },
+    content: [
+      "Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Dr. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.",
+      "The session, titled \"Youth at the Forefront of Change,\" challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Dr. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.",
+      "Members engaged in a robust Q&A session, discussing strategies for membership retention and impactful project execution in the current economic climate of Ibadan."
+    ],
+    quote: "The energy of the youth is the engine of societal transformation.",
+    instagramUrl: "https://www.instagram.com/p/DYK4_gMChPW/",
+    gallery: [
+      'https://lh3.googleusercontent.com/d/1r63rxdXn5eA27lxVWITnP8GKyxlD3WiT',
+      'https://lh3.googleusercontent.com/d/1ePjhCgAG6CAEnT8V78rHh9gbimuJff9E',
+      'https://lh3.googleusercontent.com/d/1KR1CJoT6vPl1u4xcAjgjw2dikIzJP8bn',
+      'https://lh3.googleusercontent.com/d/1p5kDJATK3OzXz8iEGpHIWzZ4OCR7wcKs',
+      'https://lh3.googleusercontent.com/d/1xp2g5B3I5tma4__G_iFZuT86Eu6DsKqZ',
+      'https://lh3.googleusercontent.com/d/1iluekjIHzQfcBRYHtv2zemwReWggBExT',
+      'https://lh3.googleusercontent.com/d/1hBaM5XqwuIIM0D2z-5MeCZ5jGd0jnapT',
+      'https://lh3.googleusercontent.com/d/1QOYN4MR1077V-thbON23VxsRj--CWlAW',
+      'https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB',
+      'https://lh3.googleusercontent.com/d/1qXY2J9B5WFPI5MdCYnhR8rx2864hAJsi'
+    ]
+  }
 ];
 
 const isPastEvent = (month: string, day: string) => {
@@ -269,7 +351,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
     <>
       <Marquee />
       <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-4 h-16 flex items-center border-b border-gray-100' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
-        <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center bg-[#000000] rounded-2xl py-2 shadow-2xl">
           <button 
             onClick={() => setView('home')} 
             className="flex items-center gap-4 group"
@@ -279,14 +361,14 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className="bg-white w-[120px] h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl shadow-sm"
+                className="bg-[#000000] w-[170px] h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl"
                 referrerPolicy="no-referrer"
               />
             </div>
           </button>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8 font-medium text-sm">
+          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-white mr-6">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
@@ -318,7 +400,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
 
           {/* Mobile Toggle */}
           <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} /> : <Menu size={24} className={scrolled ? 'text-brand-dark' : 'text-white'} />}
+            {isOpen ? <X size={24} className="text-white" /> : <Menu size={24} className="text-white mr-4" />}
           </button>
         </div>
 
@@ -1155,18 +1237,8 @@ const ClubGallery = () => {
 };
 
 const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
-  const images = [
-    'https://lh3.googleusercontent.com/d/1r63rxdXn5eA27lxVWITnP8GKyxlD3WiT',
-    'https://lh3.googleusercontent.com/d/1ePjhCgAG6CAEnT8V78rHh9gbimuJff9E',
-    'https://lh3.googleusercontent.com/d/1KR1CJoT6vPl1u4xcAjgjw2dikIzJP8bn',
-    'https://lh3.googleusercontent.com/d/1p5kDJATK3OzXz8iEGpHIWzZ4OCR7wcKs',
-    'https://lh3.googleusercontent.com/d/1xp2g5B3I5tma4__G_iFZuT86Eu6DsKqZ',
-    'https://lh3.googleusercontent.com/d/1iluekjIHzQfcBRYHtv2zemwReWggBExT',
-    'https://lh3.googleusercontent.com/d/1hBaM5XqwuIIM0D2z-5MeCZ5jGd0jnapT',
-    'https://lh3.googleusercontent.com/d/1QOYN4MR1077V-thbON23VxsRj--CWlAW',
-    'https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB',
-    'https://lh3.googleusercontent.com/d/1qXY2J9B5WFPI5MdCYnhR8rx2864hAJsi'
-  ];
+  const [activePostId, setActivePostId] = useState(BLOG_POSTS[0].id);
+  const activePost = BLOG_POSTS.find(p => p.id === activePostId) || BLOG_POSTS[0];
 
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -1174,7 +1246,6 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
 
   // Filter events dynamically
   const upcomingEvents = EVENTS.filter(e => !isPastEvent(e.month, e.day));
-  const pastEventsReport = EVENTS.filter(e => isPastEvent(e.month, e.day));
 
   const handleNewsletterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1213,25 +1284,25 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
-          {/* Main Content: Past Event Report */}
+          {/* Main Content: Post Detail */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-4 mb-8">
               <span className="h-px w-8 bg-rotaract-secondary"></span>
-              <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-secondary">Past Events: Meeting Report</h4>
+              <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-secondary">{activePost.category}</h4>
             </div>
 
             <motion.div
+               key={activePost.id}
                initial={{ opacity: 0, y: 20 }}
                animate={{ opacity: 1, y: 0 }}
                className="mb-12"
             >
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-[10px] font-black bg-rotaract-cranberry text-white px-3 py-1 rounded-full uppercase tracking-[0.2em]">Keynote Session</span>
-                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">May 10, 2026</span>
+                <span className="text-[10px] font-black bg-rotaract-cranberry text-white px-3 py-1 rounded-full uppercase tracking-[0.2em]">{activePost.category}</span>
+                <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">{activePost.date}</span>
               </div>
               <h1 className="text-3xl md:text-5xl font-black text-brand-dark leading-tight mb-8 tracking-tighter italic">
-                Youth at the Forefront of Change: <br />
-                <span className="text-rotaract-cranberry">An Evening with Rtn. Dr. Kunle Awotiku</span>
+                {activePost.title}
               </h1>
 
               <motion.div 
@@ -1240,8 +1311,8 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 className="mb-12 rounded-[30px] md:rounded-[40px] overflow-hidden shadow-2xl border-4 border-white"
               >
                 <img 
-                  src="https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB" 
-                  alt="Rotaract members during 'Youth at the Forefront of Change' fellowship" 
+                  src={activePost.image} 
+                  alt={activePost.title} 
                   className="w-full h-[250px] sm:h-[350px] md:h-[400px] object-cover object-top"
                   referrerPolicy="no-referrer"
                   loading="lazy"
@@ -1251,60 +1322,60 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
               <div className="flex items-center gap-4 mb-12 p-6 bg-brand-bg rounded-3xl border border-gray-100">
                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-rotaract-cranberry/20 flex items-center justify-center shrink-0">
                    <img 
-                     src="https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq" 
+                     src={activePost.author.image} 
                      className="w-full h-full object-cover" 
-                     alt="Rtn. Dr. Kunle Awotiku - Guest Speaker for Rotaract Ibadan Ring Road"
+                     alt={activePost.author.name}
                      referrerPolicy="no-referrer"
                      loading="lazy"
                    />
                 </div>
                 <div>
-                  <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest">Guest Speaker</div>
-                  <div className="text-xl font-black text-brand-dark">Rtn. Dr. Kunle Awotiku</div>
+                  <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest">{activePost.author.role}</div>
+                  <div className="text-xl font-black text-brand-dark">{activePost.author.name}</div>
                 </div>
               </div>
             </motion.div>
 
             <article className="prose prose-lg max-w-none text-brand-muted font-medium leading-relaxed mb-16">
-              <p className="text-xl text-brand-dark font-bold italic mb-8 border-l-4 border-rotaract-secondary pl-6">
-                "The energy of the youth is the engine of societal transformation."
-              </p>
-              <p className="mb-6">
-                Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Dr. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.
-              </p>
-              <p className="mb-6">
-                The session, titled "Youth at the Forefront of Change," challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Dr. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.
-              </p>
+              {activePost.quote && (
+                <p className="text-xl text-brand-dark font-bold italic mb-8 border-l-4 border-rotaract-secondary pl-6">
+                  "{activePost.quote}"
+                </p>
+              )}
               
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-12">
-                {images.map((url, i) => (
-                  <motion.div 
-                    key={i}
-                    whileHover={{ scale: 1.02 }}
-                    className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white"
-                  >
-                    <img src={url} alt={`Rotaract Ibadan Ring Road meeting moment ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" loading="lazy" />
-                  </motion.div>
-                ))}
-              </div>
+              {activePost.content.map((paragraph, i) => (
+                <p key={i} className="mb-6">{paragraph}</p>
+              ))}
+              
+              {activePost.gallery && (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-12">
+                  {activePost.gallery.map((url, i) => (
+                    <motion.div 
+                      key={i}
+                      whileHover={{ scale: 1.02 }}
+                      className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white"
+                    >
+                      <img src={url} alt={`Gallery image ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" loading="lazy" />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
 
-              <p className="mb-8">
-                Members engaged in a robust Q&A session, discussing strategies for membership retention and impactful project execution in the current economic climate of Ibadan.
-              </p>
-              
-              <div className="bg-rotaract-cranberry text-white p-8 md:p-12 rounded-[30px] md:rounded-[40px] shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
-                <h3 className="text-2xl font-black mb-4 italic">Catch the Highlights</h3>
-                <p className="text-white/80 text-sm mb-6 max-w-md">We shared the key takeaways and energetic moments of this meeting on our Instagram page. Don't miss out on the video reels!</p>
-                <a 
-                  href="https://www.instagram.com/p/DYK4_gMChPW/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 bg-white text-rotaract-cranberry px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg text-center"
-                >
-                  <Instagram size={18} /> View Post on Instagram
-                </a>
-              </div>
+              {activePost.instagramUrl && (
+                <div className="bg-rotaract-cranberry text-white p-8 md:p-12 rounded-[30px] md:rounded-[40px] shadow-2xl relative overflow-hidden my-12">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16"></div>
+                  <h3 className="text-2xl font-black mb-4 italic">Catch the Highlights</h3>
+                  <p className="text-white/80 text-sm mb-6 max-w-md">We shared the key takeaways and energetic moments of this meeting on our Instagram page. Don't miss out on the video reels!</p>
+                  <a 
+                    href={activePost.instagramUrl}
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 bg-white text-rotaract-cranberry px-6 md:px-8 py-3 md:py-4 rounded-xl md:rounded-2xl font-black text-xs md:text-sm uppercase tracking-widest hover:scale-105 transition-all shadow-lg text-center"
+                  >
+                    <Instagram size={18} /> View Post on Instagram
+                  </a>
+                </div>
+              )}
             </article>
 
             {/* Newsletter Section */}
@@ -1342,45 +1413,73 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
             </section>
           </div>
 
-          {/* Sidebar: Upcoming Events */}
+          {/* Sidebar: Upcoming Events & More Posts */}
           <aside className="lg:border-l lg:border-gray-100 lg:pl-12">
-            <div className="sticky top-40">
-              <div className="flex items-center gap-4 mb-8">
-                <span className="h-px w-8 bg-rotaract-cranberry"></span>
-                <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-cranberry">Upcoming Events</h4>
-              </div>
-
-              <div className="space-y-6">
-                {upcomingEvents.map((e, i) => (
-                  <motion.div 
-                    key={i}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="group"
-                  >
-                    <div className="flex items-start gap-4 p-6 rounded-3xl bg-brand-bg border border-transparent hover:border-rotaract-secondary hover:bg-white hover:shadow-xl transition-all cursor-pointer">
-                      <div className="flex-shrink-0 w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
-                        <span className="text-[8px] uppercase font-bold tracking-tighter">{e.month}</span>
-                        <span className="text-xl font-black leading-none">{e.day}</span>
+            <div className="sticky top-40 space-y-12">
+              <div>
+                <div className="flex items-center gap-4 mb-8">
+                  <span className="h-px w-8 bg-rotaract-cranberry"></span>
+                  <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-cranberry">Other Stories</h4>
+                </div>
+                <div className="space-y-4">
+                  {BLOG_POSTS.filter(p => p.id !== activePost.id).map((post) => (
+                    <button 
+                      key={post.id}
+                      onClick={() => {
+                        setActivePostId(post.id);
+                        window.scrollTo(0, 0);
+                      }}
+                      className="w-full text-left p-4 rounded-2xl bg-white border border-gray-100 hover:border-rotaract-secondary transition-all group flex gap-4 items-center"
+                    >
+                      <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0">
+                        <img src={post.image} className="w-full h-full object-cover" alt="" referrerPolicy="no-referrer" />
                       </div>
                       <div>
-                        <h5 className="text-sm font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic mb-2">{e.title}</h5>
-                        <div className="flex flex-col gap-1">
-                          <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
-                            <Clock size={10} className="text-rotaract-secondary" /> {e.time}
-                          </div>
-                          <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
-                            <MapPin size={10} className="text-rotaract-secondary" /> {e.location}
+                        <h5 className="text-[10px] font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic">{post.title}</h5>
+                        <p className="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-1">{post.date}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center gap-4 mb-8">
+                  <span className="h-px w-8 bg-rotaract-cranberry"></span>
+                  <h4 className="text-xs font-black uppercase tracking-widest text-rotaract-cranberry">Upcoming Events</h4>
+                </div>
+                <div className="space-y-6">
+                  {upcomingEvents.map((e, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: i * 0.1 }}
+                      className="group"
+                    >
+                      <div className="flex items-start gap-4 p-6 rounded-3xl bg-brand-bg border border-transparent hover:border-rotaract-secondary hover:bg-white hover:shadow-xl transition-all cursor-pointer">
+                        <div className="flex-shrink-0 w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
+                          <span className="text-[8px] uppercase font-bold tracking-tighter">{e.month}</span>
+                          <span className="text-xl font-black leading-none">{e.day}</span>
+                        </div>
+                        <div>
+                          <h5 className="text-sm font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic mb-2">{e.title}</h5>
+                          <div className="flex flex-col gap-1">
+                            <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
+                              <Clock size={10} className="text-rotaract-secondary" /> {e.time}
+                            </div>
+                            <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
+                              <MapPin size={10} className="text-rotaract-secondary" /> {e.location}
+                            </div>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
+                    </motion.div>
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-12 p-8 bg-rotaract-cranberry/5 rounded-3xl border border-rotaract-cranberry/10">
+              <div className="p-8 bg-rotaract-cranberry/5 rounded-3xl border border-rotaract-cranberry/10">
                 <h4 className="text-xs font-black text-rotaract-cranberry uppercase tracking-widest mb-4 italic">Next General Meeting</h4>
                 <p className="text-sm text-brand-muted mb-6 leading-relaxed">
                   Join us for our next planning session. Your ideas drive our impact.
