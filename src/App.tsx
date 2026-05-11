@@ -279,7 +279,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className="bg-white w-auto h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl shadow-sm"
+                className="bg-white w-[120px] h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl shadow-sm"
                 referrerPolicy="no-referrer"
               />
             </div>
