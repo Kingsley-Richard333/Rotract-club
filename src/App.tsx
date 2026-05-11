@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
+import { motion, useScroll, useSpring, AnimatePresence, useInView, useMotionValue, useTransform, animate } from 'motion/react';
 import { 
   Users, 
   CheckCircle2, 
@@ -548,34 +548,23 @@ const Impact = () => {
   ];
 
   const Counter = ({ value, suffix }: { value: number, suffix: string }) => {
-    const [count, setCount] = useState(0);
-    const nodeRef = useRef(null);
+    const count = useMotionValue(0);
+    const rounded = useTransform(count, (latest) => Math.floor(latest));
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: true, amount: 0.5 });
 
     useEffect(() => {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          let start = 0;
-          const end = value;
-          const duration = 1500;
-          const increment = end / (duration / 16);
-          
-          const timer = setInterval(() => {
-            start += increment;
-            if (start >= end) {
-              setCount(end);
-              clearInterval(timer);
-            } else {
-              setCount(Math.floor(start));
-            }
-          }, 16);
-        }
-      }, { threshold: 0.5 });
+      if (isInView) {
+        animate(count, value, { duration: 2, ease: "easeOut" });
+      }
+    }, [isInView, count, value]);
 
-      if (nodeRef.current) observer.observe(nodeRef.current);
-      return () => observer.disconnect();
-    }, [value]);
-
-    return <span ref={nodeRef}>{count}{suffix}</span>;
+    return (
+      <span ref={ref}>
+        <motion.span>{rounded}</motion.span>
+        {suffix}
+      </span>
+    );
   };
 
   return (
