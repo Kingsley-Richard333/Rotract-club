@@ -54,10 +54,10 @@ const EVENTS: Event[] = [
     month: 'MAY', 
     day: '10', 
     title: 'Fellowship Meeting: Youth at the Forefront of Change', 
-    lead: 'Rtn. Kunle Awotiku',
+    lead: 'Rtn. Dr. Kunle Awotiku',
     time: '4:00 PM - 6:00 PM',
     location: 'Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.',
-    description: 'A transformative session with Rtn. Kunle Awotiku discussing the pivotal role of youth in driving societal growth and sustainable change.'
+    description: 'A transformative session with Rtn. Dr. Kunle Awotiku discussing the pivotal role of youth in driving societal growth and sustainable change.'
   },
   { 
     month: 'MAY', 
@@ -1231,7 +1231,7 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
               </div>
               <h1 className="text-3xl md:text-5xl font-black text-brand-dark leading-tight mb-8 tracking-tighter italic">
                 Youth at the Forefront of Change: <br />
-                <span className="text-rotaract-cranberry">An Evening with Rtn. Kunle Awotiku</span>
+                <span className="text-rotaract-cranberry">An Evening with Rtn. Dr. Kunle Awotiku</span>
               </h1>
 
               <motion.div 
@@ -1253,14 +1253,14 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                    <img 
                      src="https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq" 
                      className="w-full h-full object-cover" 
-                     alt="Rtn. Kunle Awotiku - Guest Speaker for Rotaract Ibadan Ring Road"
+                     alt="Rtn. Dr. Kunle Awotiku - Guest Speaker for Rotaract Ibadan Ring Road"
                      referrerPolicy="no-referrer"
                      loading="lazy"
                    />
                 </div>
                 <div>
                   <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest">Guest Speaker</div>
-                  <div className="text-xl font-black text-brand-dark">Rtn. Kunle Awotiku</div>
+                  <div className="text-xl font-black text-brand-dark">Rtn. Dr. Kunle Awotiku</div>
                 </div>
               </div>
             </motion.div>
@@ -1270,10 +1270,10 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 "The energy of the youth is the engine of societal transformation."
               </p>
               <p className="mb-6">
-                Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.
+                Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Dr. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.
               </p>
               <p className="mb-6">
-                The session, titled "Youth at the Forefront of Change," challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.
+                The session, titled "Youth at the Forefront of Change," challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Dr. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.
               </p>
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4 my-12">
