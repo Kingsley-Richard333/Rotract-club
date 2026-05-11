@@ -229,9 +229,14 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
                   <div className="text-xs font-black text-brand-dark">{event.lead}</div>
                 </div>
               </div>
-              <button className="bg-rotaract-cranberry text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-md hover:bg-opacity-90 transition-all">
+              <a 
+                href="https://wa.me/2347033604513" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="bg-rotaract-cranberry text-white px-6 py-2.5 rounded-full font-bold text-sm shadow-md hover:bg-opacity-90 transition-all"
+              >
                 RSVP Now
-              </button>
+              </a>
             </div>
           </div>
         </motion.div>
@@ -274,7 +279,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className={`w-auto object-contain relative z-10 transition-all duration-500 group-hover:scale-125 ${scrolled ? 'h-16 md:h-18' : 'h-36 md:h-40'}`}
+                className="bg-white w-auto h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl shadow-sm"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -492,18 +497,19 @@ const Impact = () => {
   };
 
   return (
-    <section id="impact" className="bg-rotaract-secondary h-auto py-10 md:h-24 md:py-0 flex items-center justify-around px-12 border-b border-white/10">
-      <div className="max-w-7xl mx-auto w-full flex flex-wrap md:flex-nowrap items-center justify-around gap-8">
+    <section id="impact" className="bg-rotaract-cranberry h-auto py-12 md:h-28 md:py-0 flex items-center justify-around px-12 border-b border-white/10 shadow-inner relative overflow-hidden">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')] opacity-10"></div>
+      <div className="max-w-7xl mx-auto w-full flex flex-wrap md:flex-nowrap items-center justify-around gap-8 relative z-10">
         {stats.map((stat, i) => (
           <div key={i} className="flex items-center gap-8 md:gap-12 lg:gap-16">
             <div className="text-center">
-              <div className="text-3xl font-black text-rotaract-cranberry tracking-tighter">
+              <div className="text-3xl font-black text-rotaract-secondary tracking-tighter drop-shadow-sm">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-[10px] uppercase font-bold text-rotaract-cranberry/70 tracking-widest mt-0.5">{stat.label}</div>
+              <div className="text-[10px] uppercase font-bold text-white/70 tracking-widest mt-0.5">{stat.label}</div>
             </div>
             {i < stats.length - 1 && (
-              <div className="hidden md:block h-8 w-px bg-rotaract-cranberry/20"></div>
+              <div className="hidden md:block h-8 w-px bg-white/20"></div>
             )}
           </div>
         ))}
@@ -549,8 +555,9 @@ const YearTheme = () => {
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-12">
+    <section id="about" className="py-24 bg-brand-bg/50 overflow-hidden relative">
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-rotaract-cranberry/5 -skew-x-12 translate-x-1/2"></div>
+      <div className="max-w-7xl mx-auto px-12 relative z-10">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <motion.div 
             initial={{ opacity: 0, x: -20 }}
@@ -679,7 +686,8 @@ const Board = () => {
   ];
 
   return (
-    <section id="board" className="py-24 bg-brand-bg border-t border-gray-100">
+    <section id="board" className="py-24 bg-white border-t border-gray-50 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-rotaract-cranberry/20 to-transparent"></div>
       <div className="max-w-7xl mx-auto px-12">
         <div className="text-center mb-16">
           <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-3">Leadership</h2>
@@ -694,20 +702,20 @@ const Board = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 * i }}
               viewport={{ once: true, amount: 0.1 }}
-              className="bg-white rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border-t-8 border-transparent hover:border-rotaract-secondary"
+              className="bg-brand-bg/30 rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border border-gray-100 hover:border-rotaract-cranberry/30"
             >
               <div className="relative mb-6">
-                <div className="absolute inset-0 bg-rotaract-cranberry/10 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
+                <div className="absolute inset-0 bg-rotaract-cranberry/20 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
                 <img 
                   src={m.image} 
                   alt={m.name} 
-                  className="w-32 h-32 rounded-full object-cover object-[50%_15%] border-4 border-white shadow-lg relative z-10"
+                  className="w-32 h-32 rounded-full object-cover object-[50%_15%] border-4 border-white shadow-lg relative z-10 group-hover:border-rotaract-secondary transition-colors"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                 />
               </div>
-              <h4 className="text-xl font-black text-brand-dark mb-1">{m.name}</h4>
-              <p className={`text-xs font-bold uppercase tracking-widest mb-4 px-4 ${m.isLead ? 'text-rotaract-secondary' : 'text-rotaract-cranberry'}`}>
+              <h4 className="text-xl font-black text-brand-dark mb-1 group-hover:text-rotaract-cranberry transition-colors">{m.name}</h4>
+              <p className={`text-[10px] font-black uppercase tracking-[0.2em] mb-4 px-4 py-1 rounded-full ${m.isLead ? 'bg-rotaract-secondary text-white' : 'bg-rotaract-cranberry/10 text-rotaract-cranberry'}`}>
                 {m.role}
               </p>
               <p className="text-xs text-brand-muted leading-relaxed italic px-2">
@@ -987,9 +995,10 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-10 text-center md:text-left">Impact in Action</h2>
+    <section id="projects" className="py-24 bg-white relative overflow-hidden">
+      <div className="absolute bottom-0 right-0 w-full h-1/2 bg-rotaract-cranberry/[0.02] -skew-y-2 translate-y-12"></div>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-cranberry/40 mb-10 text-center md:text-left">Impact in Action</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
           {projects.map((p, i) => (
             <motion.div 
@@ -999,15 +1008,15 @@ const Projects = () => {
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
               onClick={() => p.gallery && openGallery(p.gallery)}
-              className={`bg-brand-bg p-8 md:p-10 rounded-[40px] border-l-8 ${p.color} shadow-sm group hover:shadow-md transition-all flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left ${p.gallery ? 'cursor-pointer' : ''}`}
+              className={`bg-brand-bg/40 p-8 md:p-10 rounded-[40px] border-t-8 ${p.color.replace('border-', 'border-t-')} shadow-sm group hover:shadow-2xl transition-all flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left ${p.gallery ? 'cursor-pointer' : ''} border border-gray-100 hover:bg-white`}
             >
-              <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                <p.icon className="text-rotaract-cranberry" size={32} />
+              <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all duration-500">
+                <p.icon className="text-rotaract-cranberry group-hover:text-white transition-colors" size={32} />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
-                  <h3 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic">{p.title}</h3>
-                  {p.gallery && <div className="text-[10px] font-black bg-rotaract-secondary text-white px-3 py-1 rounded-full uppercase tracking-widest not-italic">Gallery</div>}
+                  <h3 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic group-hover:text-brand-dark transition-colors">{p.title}</h3>
+                  {p.gallery && <div className="text-[8px] font-black bg-rotaract-secondary text-white px-3 py-1 rounded-full uppercase tracking-widest not-italic shadow-sm">View Work</div>}
                 </div>
                 <p className="text-sm lg:text-base text-brand-muted leading-relaxed font-medium">
                   {p.detailed}
@@ -1190,8 +1199,9 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   };
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
+    <div className="pt-32 pb-24 min-h-screen bg-brand-bg/10 relative">
+      <div className="absolute top-0 right-0 w-full h-[500px] bg-rotaract-cranberry/[0.03] -skew-y-3 origin-top-right"></div>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
         {/* Blog Header */}
         <div className="mb-20 text-center lg:text-left">
@@ -1613,43 +1623,44 @@ const InstagramFeed = () => {
 
 const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   return (
-    <footer className="bg-white py-16 border-t border-gray-100">
-      <div className="max-w-7xl mx-auto px-12">
-        <div className="flex flex-col md:row justify-between items-center gap-12 mb-16">
+    <footer className="bg-brand-dark py-20 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/40 to-transparent"></div>
+      <div className="max-w-7xl mx-auto px-12 relative z-10">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
           <div className="text-center md:text-left relative">
             <button onClick={() => setView('home')} className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-secondary hidden md:block rounded-full opacity-50 cursor-pointer"></button>
-            <h3 className="text-2xl md:text-3xl font-black text-rotaract-cranberry tracking-tighter leading-tight mb-2">
+            <h3 className="text-2xl md:text-3xl font-black text-white tracking-tighter leading-tight mb-2 italic">
               Rotaract Club Of <br />
               <span className="text-rotaract-secondary italic">Ibadan Ring Road</span>
             </h3>
             <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
-              <span className="w-8 h-px bg-gray-200 hidden md:block"></span>
+              <span className="w-8 h-px bg-gray-600 hidden md:block"></span>
               Service Above Self
             </p>
-            <p className="text-[10px] font-black text-black uppercase tracking-[0.4em] flex items-center justify-center md:justify-start gap-2 mt-4">
+            <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.4em] flex items-center justify-center md:justify-start gap-2 mt-4">
               <MapPin size={10} className="text-rotaract-secondary" />
               Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-brand-muted">
-            <button onClick={() => setView('home')} className="hover:text-rotaract-cranberry transition-colors">Home</button>
-            <button onClick={() => setView('blog')} className="hover:text-rotaract-cranberry transition-colors">Blog</button>
-            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-cranberry transition-colors">Join Us</a>
+          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400">
+            <button onClick={() => setView('home')} className="hover:text-rotaract-secondary transition-colors">Home</button>
+            <button onClick={() => setView('blog')} className="hover:text-rotaract-secondary transition-colors">Blog</button>
+            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-secondary transition-colors">Join Us</a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-pink-50 rounded-2xl flex items-center justify-center text-rotaract-cranberry hover:bg-rotaract-cranberry hover:text-white transition-all shadow-sm">
+            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Instagram size={20} />
             </a>
-            <a href="mailto:kingpraise15@gmail.com" className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-rotaract-cranberry hover:bg-rotaract-cranberry hover:text-white transition-all shadow-sm">
+            <a href="mailto:racibadan.ringroad@gmail.com" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Mail size={20} />
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col md:row justify-between items-center gap-6 text-[10px] text-black font-bold uppercase tracking-[0.2em] border-t border-gray-50 pt-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em] border-t border-white/5 pt-12">
           <div>© 2026 Rotaract Club Of Ibadan Ring Road. District 9126</div>
-          <div className="flex items-center gap-2 text-rotaract-cranberry">
-            <span className="w-1.5 h-1.5 bg-rotaract-secondary rounded-full shadow-[0_0_8px_#1E293B]"></span>
+          <div className="flex items-center gap-2 text-rotaract-cranberry/60">
+            <span className="w-1.5 h-1.5 bg-rotaract-secondary rounded-full"></span>
             Developed by Code Dynasty
           </div>
         </div>
