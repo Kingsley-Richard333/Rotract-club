@@ -372,7 +372,7 @@ const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
       <div className="absolute inset-0 z-0">
         <img 
           src="https://lh3.googleusercontent.com/d/1z1oMmY4poNs_YQk4QOWQfGcQxTDSY5c5" 
-          alt="Rotaract Club Hero" 
+          alt="Rotaract Club of Ibadan Ring Road members during a fellowship session" 
           className="w-full h-full object-cover object-[50%_15%]"
           referrerPolicy="no-referrer"
         />
@@ -703,6 +703,7 @@ const Board = () => {
                   alt={m.name} 
                   className="w-32 h-32 rounded-full object-cover object-[50%_15%] border-4 border-white shadow-lg relative z-10"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
                 />
               </div>
               <h4 className="text-xl font-black text-brand-dark mb-1">{m.name}</h4>
@@ -817,9 +818,10 @@ const ImpactReport = () => {
                   >
                     <img 
                       src={img.url} 
-                      alt={img.caption}
+                      alt={`Rotaract Ibadan Ring Road Project: ${img.caption}`}
                       className="w-full h-full object-cover object-[50%_15%] transition-transform duration-1000 group-hover:scale-110"
                       referrerPolicy="no-referrer"
+                      loading="lazy"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-rotaract-cranberry/90 via-rotaract-cranberry/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex flex-col justify-end p-8">
                       <div className="h-1 w-12 bg-rotaract-secondary mb-3 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
@@ -1048,7 +1050,7 @@ const Projects = () => {
               >
                 <img 
                   src={activeGallery[currentImgIndex]} 
-                  alt="Project gallery" 
+                  alt="Rotaract Club of Ibadan Ring Road community project gallery" 
                   className="w-full h-full object-cover object-[50%_15%]"
                   referrerPolicy="no-referrer"
                 />
@@ -1126,7 +1128,7 @@ const ClubGallery = () => {
             >
               <img 
                 src={src} 
-                alt={`Gallery image ${index + 1}`}
+                alt={`Rotaract Ibadan Ring Road fellowship and community service moment ${index + 1}`}
                 className="w-full h-auto object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
                 referrerPolicy="no-referrer"
                 loading="lazy"
@@ -1229,9 +1231,10 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
               >
                 <img 
                   src="https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB" 
-                  alt="Fellowship Lead" 
+                  alt="Rotaract members during 'Youth at the Forefront of Change' fellowship" 
                   className="w-full h-[250px] sm:h-[350px] md:h-[400px] object-cover object-top"
                   referrerPolicy="no-referrer"
+                  loading="lazy"
                 />
               </motion.div>
               
@@ -1240,8 +1243,9 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                    <img 
                      src="https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq" 
                      className="w-full h-full object-cover" 
-                     alt="Rtn. Kunle Awotiku"
+                     alt="Rtn. Kunle Awotiku - Guest Speaker for Rotaract Ibadan Ring Road"
                      referrerPolicy="no-referrer"
+                     loading="lazy"
                    />
                 </div>
                 <div>
@@ -1269,7 +1273,7 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                     whileHover={{ scale: 1.02 }}
                     className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white"
                   >
-                    <img src={url} alt={`Meeting moment ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" />
+                    <img src={url} alt={`Rotaract Ibadan Ring Road meeting moment ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" loading="lazy" />
                   </motion.div>
                 ))}
               </div>
