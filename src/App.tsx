@@ -357,7 +357,7 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
   return (
     <>
       <Marquee />
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white dark:bg-dark-surface/95 dark:backdrop-blur-md shadow-sm py-4 h-16 flex items-center border-b border-gray-100 dark:border-dark-border' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'shadow-sm py-4 h-16 flex items-center' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
         <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center bg-[#000000] rounded-2xl py-2 shadow-2xl">
           <button 
             onClick={() => setView('home')} 
@@ -629,11 +629,12 @@ const YearTheme = () => {
           </div>
           
           <div className="relative group max-w-5xl mx-auto">
-            <div className="absolute -inset-8 bg-rotaract-secondary/10 dark:bg-rotaract-cranberry/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            <div className="absolute -inset-8 bg-rotaract-secondary/10 dark:bg-rotaract-cranberry/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ height: '988px' }}></div>
             <img 
               src="https://lh3.googleusercontent.com/d/1dUz4XUgxVp_mBvCRomrW4DsYpoKhigHr" 
               alt="Unite for Good Theme" 
-              className="w-full h-auto rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
+              className="rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
+              style={{ height: '824px', width: '824px', marginLeft: '130px' }}
               referrerPolicy="no-referrer"
             />
           </div>
