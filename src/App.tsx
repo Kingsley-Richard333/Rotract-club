@@ -339,8 +339,19 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
   const [scrolled, setScrolled] = useState(false);
   const [showDonation, setShowDonation] = useState(false);
 
+  const [isThemeScrolled, setIsThemeScrolled] = useState(false);
+
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      
+      const themeSection = document.getElementById('year-theme');
+      if (themeSection) {
+        const rect = themeSection.getBoundingClientRect();
+        // Check if we reached the section (accounting for navbar height roughly)
+        setIsThemeScrolled(window.scrollY + 100 > themeSection.offsetTop);
+      }
+    };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -357,8 +368,8 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
   return (
     <>
       <Marquee />
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'shadow-sm py-4 h-16 flex items-center' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
-        <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center bg-[#000000] rounded-2xl py-2 shadow-2xl">
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? `${isThemeScrolled ? 'md:shadow-sm' : 'shadow-sm'} py-4 h-16 flex items-center` : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
+        <div className={`max-w-7xl mx-auto px-10 w-full flex justify-between items-center rounded-2xl py-2 shadow-2xl transition-all duration-500 ${isThemeScrolled ? 'md:bg-[#000000] bg-transparent' : 'bg-[#000000]'}`}>
           <button 
             onClick={() => setView('home')} 
             className="flex items-center gap-4 group"
@@ -368,7 +379,7 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className="bg-[#000000] w-[190px] h-[100px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl"
+                className={`${isThemeScrolled ? 'md:bg-[#000000] bg-transparent' : 'bg-[#000000]'} w-[190px] h-[100px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl`}
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -528,7 +539,7 @@ const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
           style={{ perspective: "1200px" }}
         >
           <motion.div 
-            className="relative w-72 h-72 md:w-[450px] md:h-[450px]"
+            className="relative w-72 h-72 md:w-[650px] md:h-[650px]"
             animate={{ 
               rotateY: [0, 360],
               rotateX: [5, -5, 5],
@@ -545,6 +556,7 @@ const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 src={ROTARY_LOGO_URL}
                 alt="3D Rotary Wheel"
                 className="w-full h-full object-contain filter drop-shadow-[0_0_50px_rgba(30,41,59,0.6)]"
+                style={{ height: '650px', width: '650px' }}
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -614,7 +626,7 @@ const Impact = () => {
 
 const YearTheme = () => {
   return (
-    <section className="py-24 bg-white dark:bg-dark-bg overflow-hidden relative border-b border-gray-50 dark:border-dark-border transition-colors duration-300">
+    <section id="year-theme" className="py-24 bg-white dark:bg-dark-bg overflow-hidden relative border-b border-gray-50 dark:border-dark-border transition-colors duration-300">
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/30 to-transparent"></div>
       <div className="max-w-6xl mx-auto px-12 text-center">
         <motion.div
@@ -629,12 +641,11 @@ const YearTheme = () => {
           </div>
           
           <div className="relative group max-w-5xl mx-auto">
-            <div className="absolute -inset-8 bg-rotaract-secondary/10 dark:bg-rotaract-cranberry/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" style={{ height: '988px' }}></div>
+            <div className="absolute -inset-8 bg-rotaract-secondary/10 dark:bg-rotaract-cranberry/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             <img 
               src="https://lh3.googleusercontent.com/d/1dUz4XUgxVp_mBvCRomrW4DsYpoKhigHr" 
               alt="Unite for Good Theme" 
-              className="rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
-              style={{ height: '824px', width: '824px', marginLeft: '130px' }}
+              className="w-full max-w-4xl mx-auto h-auto rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
               referrerPolicy="no-referrer"
             />
           </div>
