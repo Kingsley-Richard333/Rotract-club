@@ -28,7 +28,9 @@ import {
   Info,
   Twitter,
   User,
-  Zap
+  Zap,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 // --- Types ---
@@ -64,17 +66,17 @@ interface BlogPost {
 
 // --- Constants ---
 
-const ROTARY_LOGO_URL = "https://lh3.googleusercontent.com/d/1HYbkrZlqp4ez0mBnmggg2Ze2Jqn88rhK";
+const ROTARY_LOGO_URL = "https://lh3.googleusercontent.com/d/1KhjvMbsUSVOEgaZXIryHet41wxmzBhyW";
 
 const EVENTS: Event[] = [
   { 
     month: 'MAY', 
     day: '10', 
     title: 'Fellowship Meeting: Youth at the Forefront of Change', 
-    lead: 'Rtn. Dr. Kunle Awotiku',
+    lead: 'Rtn Dr. Kunle Awotiku',
     time: '4:00 PM - 6:00 PM',
     location: 'Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.',
-    description: 'A transformative session with Rtn. Dr. Kunle Awotiku discussing the pivotal role of youth in driving societal growth and sustainable change.'
+    description: 'A transformative session with Rtn Dr. Kunle Awotiku discussing the pivotal role of youth in driving societal growth and sustainable change.'
   },
   { 
     month: 'MAY', 
@@ -118,7 +120,7 @@ const BLOG_POSTS: BlogPost[] = [
       "The President of the Rotaract Club of Ibadan RingRoad Rtr Popoola Olalekan Samuel commended the team for the successful execution of the outreach, emphasizing the club’s commitment to improving maternal and child health in the community. Expressing pride in the impactful work done, Popoola Samuel thanked the volunteers, donors, and community members for their support and contributions, calling for continued collaboration to further enhance the well-being of residents.",
       "In conclusion, the ‘Diaper a Baby Outreach’ exemplified the power of community engagement and support in promoting health and well-being. By empowering mothers and nurturing futures, the Rotaract Club of Ibadan RingRoad has demonstrated its dedication to making a positive difference in the lives of those in need."
     ],
-    quote: "The energy of our volunteers and the smiles of the mothers we served remind us why 'Service Above Self' is our guiding light.",
+    quote: "The energy of our volunteers and the smiles of the mothers we served remind us why our compassion is our guiding light.",
     gallery: [
       'https://lh3.googleusercontent.com/d/1wZTZjLEB9ciOWnbTQfq5gyY4RPlrI-T6',
       'https://lh3.googleusercontent.com/d/1txgEebOsTPfXneK9MCkS8M2dZfSKLoYm',
@@ -132,16 +134,16 @@ const BLOG_POSTS: BlogPost[] = [
     id: 'kunle-awotiku-2026',
     category: 'Keynote Session',
     date: 'May 10, 2026',
-    title: 'Youth at the Forefront of Change: An Evening with Rtn. Dr. Kunle Awotiku',
+    title: 'Youth at the Forefront of Change: An Evening with Rtn Dr. Kunle Awotiku',
     image: 'https://lh3.googleusercontent.com/d/1LquqOjoKiYEQ1ZJztSZDGhl6kUuYWucB',
     author: {
-      name: 'Rtn. Dr. Kunle Awotiku',
+      name: 'Rtn Dr. Kunle Awotiku',
       role: 'Guest Speaker',
       image: 'https://lh3.googleusercontent.com/d/1CXhS8JH1mAVmDG0iOhRgkRSj_qwM6gNq'
     },
     content: [
-      "Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn. Dr. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.",
-      "The session, titled \"Youth at the Forefront of Change,\" challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn. Dr. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.",
+      "Our most recent fellowship meeting held on the 10th of May was nothing short of legendary. We had the honor of hosting Rtn Dr. Kunle Awotiku, who shared profound insights on how young leaders can navigate the complexities of community service and professional excellence.",
+      "The session, titled \"Youth at the Forefront of Change,\" challenged us to look beyond immediate rewards and focus on building sustainable systems that empower the next generation. Rtn Dr. Kunle emphasized that Rotaract isn't just about projects; it's about the leadership development that happens within us as we serve.",
       "Members engaged in a robust Q&A session, discussing strategies for membership retention and impactful project execution in the current economic climate of Ibadan."
     ],
     quote: "The energy of the youth is the engine of societal transformation.",
@@ -204,31 +206,31 @@ const DonationModal = ({ isOpen, onClose }: { isOpen: boolean, onClose: () => vo
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="relative bg-white w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl z-10 p-8 text-center"
+          className="relative bg-white dark:bg-dark-surface w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl z-10 p-8 text-center transition-colors duration-300"
         >
-          <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-brand-dark transition-colors">
+          <button onClick={onClose} className="absolute top-6 right-6 text-gray-400 hover:text-brand-dark dark:hover:text-dark-text-primary transition-colors">
             <X size={24} />
           </button>
           <div className="w-16 h-16 bg-rotaract-cranberry/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <Heart size={32} className="text-rotaract-cranberry fill-rotaract-cranberry" />
           </div>
-          <h3 className="text-2xl font-black text-brand-dark mb-2 tracking-tight">Support Our Service</h3>
-          <p className="text-brand-muted text-sm mb-8 leading-relaxed">
+          <h3 className="text-2xl font-black text-brand-dark dark:text-dark-text-primary mb-2 tracking-tight transition-colors">Support Our Service</h3>
+          <p className="text-brand-muted dark:text-dark-text-secondary text-sm mb-8 leading-relaxed transition-colors">
             Your contributions help us fund life-changing projects in our community. Every donation makes a real difference.
           </p>
           
-          <div className="bg-brand-bg p-6 rounded-2xl border border-gray-100 text-left space-y-4">
+          <div className="bg-brand-bg dark:bg-dark-bg p-6 rounded-2xl border border-gray-100 dark:border-dark-border text-left space-y-4 transition-colors duration-300">
             <div>
               <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Bank Name</div>
-              <div className="text-lg font-black text-brand-dark">Union Bank</div>
+              <div className="text-lg font-black text-brand-dark dark:text-dark-text-primary">Union Bank</div>
             </div>
             <div>
               <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Account Number</div>
-              <div className="text-2xl font-black text-brand-dark tracking-tighter">0206400663</div>
+              <div className="text-2xl font-black text-brand-dark dark:text-dark-text-primary tracking-tighter">0206400663</div>
             </div>
             <div>
               <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest mb-1">Account Name</div>
-              <div className="text-sm font-bold text-brand-dark">Rotaract Club Of Ibadan Ring Road</div>
+              <div className="text-sm font-bold text-brand-dark dark:text-dark-text-primary">Rotaract Club Of Ibadan Ring Road</div>
             </div>
           </div>
           
@@ -261,14 +263,14 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="relative bg-white w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl z-10"
+          className="relative bg-white dark:bg-dark-surface w-full max-w-lg rounded-[32px] overflow-hidden shadow-2xl z-10 transition-colors duration-300"
         >
           <div className="bg-rotaract-cranberry p-8 text-white relative">
             <button onClick={onClose} className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors">
               <X size={24} />
             </button>
             <div className="flex items-center gap-4 mb-4">
-              <div className="bg-rotaract-secondary text-white px-4 py-2 rounded-xl font-black text-xl">
+              <div className="bg-rotaract-secondary dark:bg-rotaract-cranberry text-white px-4 py-2 rounded-xl font-black text-xl shadow-sm">
                 {event.day} {event.month}
               </div>
               <span className="text-white/60 font-bold uppercase tracking-widest text-xs">Upcoming Event</span>
@@ -277,38 +279,38 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
           </div>
           
           <div className="p-8 space-y-6">
-            <div className="grid grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div className="space-y-1">
-                <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
+                <div className="text-[10px] font-bold text-rotaract-secondary dark:text-rotaract-cranberry uppercase tracking-widest flex items-center gap-1.5">
                   <Clock size={12} /> Time
                 </div>
-                <div className="text-sm font-bold text-brand-dark">{event.time}</div>
+                <div className="text-sm font-bold text-brand-dark dark:text-dark-text-primary">{event.time}</div>
               </div>
               <div className="space-y-1">
-                <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
+                <div className="text-[10px] font-bold text-rotaract-secondary dark:text-rotaract-cranberry uppercase tracking-widest flex items-center gap-1.5">
                   <MapPin size={12} /> Venue
                 </div>
-                <div className="text-sm font-bold text-brand-dark">{event.location}</div>
+                <div className="text-sm font-bold text-brand-dark dark:text-dark-text-primary">{event.location}</div>
               </div>
             </div>
 
             <div className="space-y-2">
-              <div className="text-[10px] font-bold text-rotaract-secondary uppercase tracking-widest flex items-center gap-1.5">
+              <div className="text-[10px] font-bold text-rotaract-secondary dark:text-rotaract-cranberry uppercase tracking-widest flex items-center gap-1.5">
                 <Info size={12} /> About this event
               </div>
-              <p className="text-sm text-brand-muted leading-relaxed">
+              <p className="text-sm text-brand-muted dark:text-dark-text-secondary leading-relaxed transition-colors">
                 {event.description}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-gray-100 flex items-center justify-between">
+            <div className="pt-6 border-t border-gray-100 dark:border-dark-border flex items-center justify-between transition-colors">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-pink-50 flex items-center justify-center text-rotaract-cranberry">
+                <div className="w-10 h-10 rounded-full bg-pink-50 dark:bg-rotaract-cranberry/10 flex items-center justify-center text-rotaract-cranberry">
                   <User size={20} />
                 </div>
                 <div>
-                  <div className="text-[10px] font-bold text-brand-muted uppercase tracking-widest leading-none mb-1">Coordinated By</div>
-                  <div className="text-xs font-black text-brand-dark">{event.lead}</div>
+                  <div className="text-[10px] font-bold text-brand-muted dark:text-dark-text-secondary uppercase tracking-widest leading-none mb-1">Coordinated By</div>
+                  <div className="text-xs font-black text-brand-dark dark:text-dark-text-primary transition-colors">{event.lead}</div>
                 </div>
               </div>
               <a 
@@ -327,7 +329,12 @@ const Modal = ({ isOpen, onClose, event }: { isOpen: boolean, onClose: () => voi
   );
 };
 
-const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => void, currentView: string }) => {
+const Navbar = ({ setView, currentView, darkMode, setDarkMode }: { 
+  setView: (v: 'home' | 'blog') => void, 
+  currentView: string,
+  darkMode: boolean,
+  setDarkMode: (v: boolean) => void
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [showDonation, setShowDonation] = useState(false);
@@ -350,7 +357,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
   return (
     <>
       <Marquee />
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-4 h-16 flex items-center border-b border-gray-100' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white dark:bg-dark-surface/95 dark:backdrop-blur-md shadow-sm py-4 h-16 flex items-center border-b border-gray-100 dark:border-dark-border' : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
         <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center bg-[#000000] rounded-2xl py-2 shadow-2xl">
           <button 
             onClick={() => setView('home')} 
@@ -361,7 +368,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className="bg-[#000000] w-[170px] h-[70px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl"
+                className="bg-[#000000] w-[190px] h-[100px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl"
                 referrerPolicy="no-referrer"
               />
             </div>
@@ -382,7 +389,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
                      setView('home');
                   }
                 }}
-                className={`transition-colors hover:text-rotaract-cranberry ${scrolled ? 'text-brand-muted hover:text-rotaract-cranberry' : 'text-white/80 hover:text-white'} ${currentView === link.view && link.view === 'blog' ? 'text-rotaract-cranberry font-black' : ''}`}
+                className={`transition-colors text-white hover:text-rotaract-cranberry ${scrolled ? 'text-white/90 dark:text-white/90 hover:text-rotaract-cranberry' : 'text-white/80 hover:text-white'} ${currentView === link.view && link.view === 'blog' ? 'text-rotaract-cranberry font-black' : ''}`}
               >
                 {link.name}
               </a>
@@ -396,12 +403,28 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
             <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="bg-rotaract-secondary text-white px-6 py-2.5 rounded-xl font-bold shadow-md hover:scale-105 transition-all text-xs uppercase tracking-widest">
               Join Us
             </a>
+            
+            <button 
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all shadow-sm"
+              aria-label="Toggle Dark Mode"
+            >
+              {darkMode ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
           </div>
 
           {/* Mobile Toggle */}
-          <button className="md:hidden" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} className="text-white" /> : <Menu size={24} className="text-white mr-4" />}
-          </button>
+          <div className="flex items-center gap-4 md:hidden">
+            <button 
+              onClick={() => setDarkMode(!darkMode)}
+              className="p-2 text-white bg-white/10 rounded-lg"
+            >
+              {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+            <button onClick={() => setIsOpen(!isOpen)}>
+              {isOpen ? <X size={24} className="text-white" /> : <Menu size={24} className="text-white mr-4" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Drawer */}
@@ -411,7 +434,7 @@ const Navbar = ({ setView, currentView }: { setView: (v: 'home' | 'blog') => voi
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
-              className="absolute top-full left-0 w-full bg-white shadow-2xl py-10 flex flex-col items-center gap-8 md:hidden border-t border-gray-50"
+              className="absolute top-full left-0 w-full bg-white dark:bg-dark-surface shadow-2xl py-10 flex flex-col items-center gap-8 md:hidden border-t border-gray-50 dark:border-dark-border"
             >
               {navLinks.map((link) => (
                 <a 
@@ -463,9 +486,9 @@ const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
           className="w-full h-full object-cover object-[50%_15%]"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-rotaract-cranberry/80 backdrop-blur-[2px] transition-all duration-700"></div>
-        <div className="absolute inset-0 bg-gradient-to-r from-rotaract-cranberry via-rotaract-cranberry/40 to-transparent"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-20"></div>
+        <div className="absolute inset-0 bg-rotaract-cranberry/80 dark:bg-dark-bg/90 backdrop-blur-[2px] transition-all duration-700"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-rotaract-cranberry dark:from-dark-bg via-rotaract-cranberry/40 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-dark-bg via-transparent to-transparent opacity-20"></div>
       </div>
 
       <div className="absolute inset-0 opacity-10 z-1" style={{ backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', backgroundSize: '40px 40px' }}></div>
@@ -478,7 +501,7 @@ const Hero = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
           className="max-w-md"
         >
           <span className="inline-block bg-rotaract-secondary text-white text-[10px] font-bold tracking-widest px-3 py-1 rounded mb-6 uppercase">
-            Service Above Self
+            Youth Leadership
           </span>
           <h1 className="text-5xl md:text-6xl font-extrabold leading-[1.1] mb-6 tracking-tight text-white italic">
             Young Leaders. <br/>Real Service. <br/>Lasting Impact.
@@ -568,19 +591,19 @@ const Impact = () => {
   };
 
   return (
-    <section id="impact" className="bg-rotaract-cranberry h-auto py-12 md:h-28 md:py-0 flex items-center justify-around px-12 border-b border-white/10 shadow-inner relative overflow-hidden">
+    <section id="impact" className="bg-rotaract-cranberry dark:bg-dark-surface h-auto py-12 md:h-28 md:py-0 flex items-center justify-around px-12 border-b border-white/10 dark:border-dark-border shadow-inner relative overflow-hidden transition-colors duration-300">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')] opacity-10"></div>
       <div className="max-w-7xl mx-auto w-full flex flex-wrap md:flex-nowrap items-center justify-around gap-8 relative z-10">
         {stats.map((stat, i) => (
           <div key={i} className="flex items-center gap-8 md:gap-12 lg:gap-16">
             <div className="text-center">
-              <div className="text-3xl font-black text-rotaract-secondary tracking-tighter drop-shadow-sm">
+              <div className="text-3xl font-black text-rotaract-secondary dark:text-rotaract-cranberry tracking-tighter drop-shadow-sm transition-colors">
                 <Counter value={stat.value} suffix={stat.suffix} />
               </div>
-              <div className="text-[10px] uppercase font-bold text-white/70 tracking-widest mt-0.5">{stat.label}</div>
+              <div className="text-[10px] uppercase font-bold text-white/70 dark:text-dark-text-secondary tracking-widest mt-0.5">{stat.label}</div>
             </div>
             {i < stats.length - 1 && (
-              <div className="hidden md:block h-8 w-px bg-white/20"></div>
+              <div className="hidden md:block h-8 w-px bg-white/20 dark:bg-dark-border"></div>
             )}
           </div>
         ))}
@@ -591,7 +614,7 @@ const Impact = () => {
 
 const YearTheme = () => {
   return (
-    <section className="py-24 bg-white overflow-hidden relative border-b border-gray-50">
+    <section className="py-24 bg-white dark:bg-dark-bg overflow-hidden relative border-b border-gray-50 dark:border-dark-border transition-colors duration-300">
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/30 to-transparent"></div>
       <div className="max-w-6xl mx-auto px-12 text-center">
         <motion.div
@@ -601,21 +624,21 @@ const YearTheme = () => {
            viewport={{ once: true }}
            className="relative"
         >
-          <div className="text-[10px] md:text-sm font-black uppercase tracking-[0.5em] text-rotaract-cranberry/40 mb-8">
+          <div className="text-[10px] md:text-sm font-black uppercase tracking-[0.5em] text-rotaract-cranberry/40 dark:text-rotaract-cranberry/60 mb-8 transition-colors">
             Presidential Theme 2025–2026
           </div>
           
           <div className="relative group max-w-5xl mx-auto">
-            <div className="absolute -inset-8 bg-rotaract-secondary/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            <div className="absolute -inset-8 bg-rotaract-secondary/10 dark:bg-rotaract-cranberry/10 rounded-[60px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             <img 
-              src="https://lh3.googleusercontent.com/d/1phtAxfMWYevCdG9kM2Tpy6aHHMKQMQqd" 
+              src="https://lh3.googleusercontent.com/d/1dUz4XUgxVp_mBvCRomrW4DsYpoKhigHr" 
               alt="Unite for Good Theme" 
               className="w-full h-auto rounded-[48px] shadow-2xl relative z-10 transition-all duration-700 group-hover:scale-105"
               referrerPolicy="no-referrer"
             />
           </div>
 
-          <div className="mt-12 text-rotaract-cranberry font-bold tracking-[0.2em] text-xs md:text-sm border-t border-rotaract-cranberry/10 pt-8 inline-block">
+          <div className="mt-12 text-rotaract-cranberry font-bold tracking-[0.2em] text-xs md:text-sm border-t border-rotaract-cranberry/10 dark:border-rotaract-cranberry/20 pt-8 inline-block transition-colors">
             STRENGTH IN UNITY · IMPACT THROUGH SERVICE
           </div>
         </motion.div>
@@ -626,7 +649,7 @@ const YearTheme = () => {
 
 const About = () => {
   return (
-    <section id="about" className="py-24 bg-brand-bg/50 overflow-hidden relative">
+    <section id="about" className="py-24 bg-brand-bg/50 dark:bg-dark-bg/50 overflow-hidden relative transition-colors duration-300">
       <div className="absolute top-0 right-0 w-1/2 h-full bg-rotaract-cranberry/5 -skew-x-12 translate-x-1/2"></div>
       <div className="max-w-7xl mx-auto px-12 relative z-10">
         <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -636,12 +659,12 @@ const About = () => {
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-4">The Foundation</h2>
-            <h3 className="text-4xl font-extrabold text-brand-dark mb-8 leading-[1.2] tracking-tight">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary dark:text-rotaract-cranberry mb-4">The Foundation</h2>
+            <h3 className="text-4xl font-extrabold text-brand-dark dark:text-dark-text-primary mb-8 leading-[1.2] tracking-tight">
               Rooted in Service, <br />
               <span className="text-rotaract-cranberry italic">Part of the Global Rotary Family.</span>
             </h3>
-            <div className="space-y-6 text-brand-muted leading-relaxed text-sm lg:text-base">
+            <div className="space-y-6 text-brand-muted dark:text-dark-text-secondary leading-relaxed text-sm lg:text-base">
               <p>
                 Rotaract empowers young professionals like us through the mentorship and global reach of Rotary International to tackle the most pressing humanitarian challenges, starting right here in Ibadan.
               </p>
@@ -661,18 +684,18 @@ const About = () => {
           </motion.div>
 
           <div className="grid grid-cols-1 gap-6">
-            <div className="flex flex-col justify-center items-center text-center p-12 bg-brand-bg rounded-[40px] border border-gray-50 shadow-sm relative overflow-hidden group">
+            <div className="flex flex-col justify-center items-center text-center p-12 bg-white dark:bg-dark-surface rounded-[40px] border border-gray-50 dark:border-dark-border shadow-sm relative overflow-hidden group transition-colors duration-300">
                <div className="absolute inset-0 bg-rotaract-cranberry/5 scale-0 group-hover:scale-100 transition-transform duration-700 rounded-full"></div>
-               <div className="italic font-serif text-3xl md:text-5xl text-rotaract-cranberry mb-4 relative z-10">"Service Above Self"</div>
-               <div className="text-rotaract-secondary font-bold text-xs uppercase tracking-[0.3em] relative z-10">The Rotary Motto</div>
+               <div className="italic font-serif text-3xl md:text-5xl text-rotaract-cranberry mb-4 relative z-10">"Impact through Unity"</div>
+               <div className="text-rotaract-secondary dark:text-dark-text-secondary font-bold text-xs uppercase tracking-[0.3em] relative z-10">Our Guiding Principle</div>
             </div>
-            <div className="bg-white p-8 rounded-3xl border-l-4 border-rotaract-secondary shadow-sm flex items-start gap-6 hover:shadow-md transition-shadow">
-              <div className="w-12 h-12 bg-pink-50 rounded-lg flex items-center justify-center shrink-0">
+            <div className="bg-white dark:bg-dark-surface p-8 rounded-3xl border-l-4 border-rotaract-secondary shadow-sm flex items-start gap-6 hover:shadow-md transition-all duration-300">
+              <div className="w-12 h-12 bg-pink-50 dark:bg-rotaract-cranberry/10 rounded-lg flex items-center justify-center shrink-0">
                 <Globe size={20} className="text-rotaract-cranberry" />
               </div>
               <div>
                 <div className="font-bold text-rotaract-cranberry text-lg">Global Connectivity</div>
-                <p className="text-xs lg:text-sm text-brand-muted mt-2 font-medium">As Rotaractors, we are part of District 9126, connecting with thousands of fellow changemakers across Nigeria and the world.</p>
+                <p className="text-xs lg:text-sm text-brand-muted dark:text-dark-text-secondary mt-2 font-medium">As Rotaractors, we are part of District 9126, connecting with thousands of fellow changemakers across Nigeria and the world.</p>
               </div>
             </div>
           </div>
@@ -757,11 +780,11 @@ const Board = () => {
   ];
 
   return (
-    <section id="board" className="py-24 bg-white border-t border-gray-50 relative overflow-hidden">
+    <section id="board" className="py-24 bg-white dark:bg-dark-bg border-t border-gray-50 dark:border-dark-border relative overflow-hidden transition-colors duration-300">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-rotaract-cranberry/20 to-transparent"></div>
       <div className="max-w-7xl mx-auto px-12">
         <div className="text-center mb-16">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-3">Leadership</h2>
+          <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary dark:text-rotaract-cranberry mb-3">Leadership</h2>
           <h3 className="text-4xl font-extrabold text-rotaract-cranberry tracking-tight italic">The 2025–2026 Board of Directors</h3>
         </div>
 
@@ -773,23 +796,23 @@ const Board = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.1 * i }}
               viewport={{ once: true, amount: 0.1 }}
-              className="bg-brand-bg/30 rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border border-gray-100 hover:border-rotaract-cranberry/30"
+              className="bg-brand-bg/30 dark:bg-dark-surface/50 rounded-[32px] overflow-hidden shadow-sm hover:shadow-xl transition-all group flex flex-col items-center p-8 text-center border border-gray-100 dark:border-dark-border hover:border-rotaract-cranberry/30"
             >
               <div className="relative mb-6">
                 <div className="absolute inset-0 bg-rotaract-cranberry/20 rounded-full scale-110 group-hover:scale-125 transition-transform duration-500"></div>
                 <img 
                   src={m.image} 
                   alt={m.name} 
-                  className="w-32 h-32 rounded-full object-cover object-[50%_15%] border-4 border-white shadow-lg relative z-10 group-hover:border-rotaract-secondary transition-colors"
+                  className="w-32 h-32 rounded-full object-cover object-[50%_15%] border-4 border-white dark:border-dark-bg shadow-lg relative z-10 group-hover:border-rotaract-secondary transition-colors"
                   referrerPolicy="no-referrer"
                   loading="lazy"
                 />
               </div>
-              <h4 className="text-xl font-black text-brand-dark mb-1 group-hover:text-rotaract-cranberry transition-colors">{m.name}</h4>
+              <h4 className="text-xl font-black text-brand-dark dark:text-dark-text-primary mb-1 group-hover:text-rotaract-cranberry transition-colors">{m.name}</h4>
               <p className={`text-[10px] font-black uppercase tracking-[0.2em] mb-4 px-4 py-1 rounded-full ${m.isLead ? 'bg-rotaract-secondary text-white' : 'bg-rotaract-cranberry/10 text-rotaract-cranberry'}`}>
                 {m.role}
               </p>
-              <p className="text-xs text-brand-muted leading-relaxed italic px-2">
+              <p className="text-xs text-brand-muted dark:text-dark-text-secondary leading-relaxed italic px-2">
                 "{m.bio}"
               </p>
             </motion.div>
@@ -811,9 +834,9 @@ const ImpactReport = () => {
   ];
 
   return (
-    <section id="impact-report" className="py-24 bg-brand-bg relative overflow-hidden">
+    <section id="impact-report" className="py-24 bg-brand-bg dark:bg-dark-bg relative overflow-hidden transition-colors duration-300">
       {/* Decorative patterns */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 dark:bg-rotaract-cranberry/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-rotaract-cranberry/5 blur-[120px] rounded-full -ml-48 -mb-48"></div>
 
       <div className="max-w-7xl mx-auto px-12 relative z-10">
@@ -825,20 +848,20 @@ const ImpactReport = () => {
               transition={{ duration: 0.8 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Recent Outreach Success</h2>
+              <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary dark:text-rotaract-cranberry mb-4">Recent Outreach Success</h2>
               <h3 className="text-5xl md:text-6xl font-black text-rotaract-cranberry mb-8 leading-[1.1] tracking-tighter">
                 Diaper a Baby <br />
-                <span className="text-rotaract-secondary italic underline decoration-rotaract-cranberry/10 underline-offset-8">Outreach 2024</span>
+                <span className="text-rotaract-secondary dark:text-dark-text-primary italic underline decoration-rotaract-cranberry/10 underline-offset-8">Outreach 2024</span>
               </h3>
               
               <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-12">
-                <div className="p-8 bg-white/60 backdrop-blur-sm rounded-[40px] border border-white shadow-sm hover:shadow-md transition-all">
+                <div className="p-8 bg-white/60 dark:bg-dark-surface/60 backdrop-blur-sm rounded-[40px] border border-white dark:border-dark-border shadow-sm hover:shadow-md transition-all">
                   <div className="text-4xl font-black text-rotaract-cranberry">60</div>
-                  <div className="text-[10px] uppercase font-bold text-gray-400 tracking-widest mt-2 px-1">Beneficiaries</div>
+                  <div className="text-[10px] uppercase font-bold text-gray-400 dark:text-dark-text-secondary tracking-widest mt-2 px-1">Beneficiaries</div>
                 </div>
-                <div className="p-8 bg-white/60 backdrop-blur-sm rounded-[40px] border border-white shadow-sm hover:shadow-md transition-all">
+                <div className="p-8 bg-white/60 dark:bg-dark-surface/60 backdrop-blur-sm rounded-[40px] border border-white dark:border-dark-border shadow-sm hover:shadow-md transition-all">
                   <div className="text-4xl font-black text-rotaract-cranberry">15</div>
-                  <div className="text-[10px] uppercase font-bold text-gray-400 tracking-widest mt-2 px-1">Volunteers</div>
+                  <div className="text-[10px] uppercase font-bold text-gray-400 dark:text-dark-text-secondary tracking-widest mt-2 px-1">Volunteers</div>
                 </div>
                 <div className="p-8 bg-rotaract-cranberry rounded-[40px] shadow-lg md:col-span-1 col-span-2 flex flex-col justify-center">
                   <div className="text-xs font-black text-rotaract-secondary uppercase tracking-[0.2em] mb-1 italic">Venue</div>
@@ -846,9 +869,9 @@ const ImpactReport = () => {
                 </div>
               </div>
 
-              <div className="space-y-8 text-brand-muted leading-relaxed">
+              <div className="space-y-8 text-brand-muted dark:text-dark-text-secondary leading-relaxed">
                 <div className="relative pl-8 border-l-2 border-rotaract-secondary/30">
-                  <p className="text-lg font-medium text-brand-dark/80 italic">
+                  <p className="text-lg font-medium text-brand-dark/80 dark:text-dark-text-primary/80 italic">
                     "This project was aimed at supporting nursing mothers by promoting hygiene and providing essential baby care items."
                   </p>
                   <p className="mt-4 text-sm">
@@ -856,9 +879,9 @@ const ImpactReport = () => {
                   </p>
                 </div>
                 
-                <div className="bg-white/80 backdrop-blur-md p-10 rounded-[50px] border border-white shadow-sm">
+                <div className="bg-white/80 dark:bg-dark-surface/80 backdrop-blur-md p-10 rounded-[50px] border border-white dark:border-dark-border shadow-sm transition-colors duration-300">
                   <h4 className="text-sm font-black text-rotaract-cranberry mb-6 uppercase tracking-[0.4em] flex items-center gap-3">
-                    <Heart size={14} className="text-rotaract-secondary fill-rotaract-secondary" />
+                    <Heart size={14} className="text-rotaract-secondary dark:text-rotaract-cranberry fill-rotaract-secondary dark:fill-rotaract-cranberry" />
                     Key Activities
                   </h4>
                   <ul className="grid md:grid-cols-2 gap-4">
@@ -868,8 +891,8 @@ const ImpactReport = () => {
                       'Toiletry Essential Kits', 
                       'Effective Childcare Session'
                     ].map((h, i) => (
-                      <li key={i} className="flex items-center gap-4 text-xs font-bold text-brand-dark px-4 py-3 bg-gray-50/50 rounded-2xl">
-                        <CheckCircle2 size={14} className="text-rotaract-secondary shrink-0" />
+                      <li key={i} className="flex items-center gap-4 text-xs font-bold text-brand-dark dark:text-dark-text-primary px-4 py-3 bg-gray-50/50 dark:bg-dark-bg/20 rounded-2xl">
+                        <CheckCircle2 size={14} className="text-rotaract-secondary dark:text-rotaract-cranberry shrink-0" />
                         {h}
                       </li>
                     ))}
@@ -1066,10 +1089,10 @@ const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-24 bg-white relative overflow-hidden">
-      <div className="absolute bottom-0 right-0 w-full h-1/2 bg-rotaract-cranberry/[0.02] -skew-y-2 translate-y-12"></div>
+    <section id="projects" className="py-24 bg-white dark:bg-dark-bg relative overflow-hidden transition-colors duration-300">
+      <div className="absolute bottom-0 right-0 w-full h-1/2 bg-rotaract-cranberry/[0.02] dark:bg-white/[0.01] -skew-y-2 translate-y-12"></div>
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-cranberry/40 mb-10 text-center md:text-left">Impact in Action</h2>
+        <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-cranberry/40 dark:text-rotaract-cranberry/60 mb-10 text-center md:text-left">Impact in Action</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
           {projects.map((p, i) => (
             <motion.div 
@@ -1079,20 +1102,20 @@ const Projects = () => {
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
               onClick={() => p.gallery && openGallery(p.gallery)}
-              className={`bg-brand-bg/40 p-8 md:p-10 rounded-[40px] border-t-8 ${p.color.replace('border-', 'border-t-')} shadow-sm group hover:shadow-2xl transition-all flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left ${p.gallery ? 'cursor-pointer' : ''} border border-gray-100 hover:bg-white`}
+              className={`bg-brand-bg/40 dark:bg-dark-surface/40 p-8 md:p-10 rounded-[40px] border-t-8 ${p.color.replace('border-', 'border-t-')} shadow-sm group hover:shadow-2xl transition-all flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 text-center md:text-left ${p.gallery ? 'cursor-pointer' : ''} border border-gray-100 dark:border-dark-border hover:bg-white dark:hover:bg-dark-surface`}
             >
-              <div className="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all duration-500">
+              <div className="w-16 h-16 bg-white dark:bg-dark-bg rounded-2xl shadow-sm flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all duration-500">
                 <p.icon className="text-rotaract-cranberry group-hover:text-white transition-colors" size={32} />
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 justify-center md:justify-start mb-2">
-                  <h3 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic group-hover:text-brand-dark transition-colors">{p.title}</h3>
+                  <h3 className="text-2xl font-black text-rotaract-cranberry tracking-tight italic group-hover:text-brand-dark dark:group-hover:text-dark-text-primary transition-colors">{p.title}</h3>
                   {p.gallery && <div className="text-[8px] font-black bg-rotaract-secondary text-white px-3 py-1 rounded-full uppercase tracking-widest not-italic shadow-sm">View Work</div>}
                 </div>
-                <p className="text-sm lg:text-base text-brand-muted leading-relaxed font-medium">
+                <p className="text-sm lg:text-base text-brand-muted dark:text-dark-text-secondary leading-relaxed font-medium">
                   {p.detailed}
                 </p>
-                {p.gallery && <p className="mt-4 text-[10px] font-black text-rotaract-secondary uppercase tracking-widest group-hover:underline">Click to view project photos →</p>}
+                {p.gallery && <p className="mt-4 text-[10px] font-black text-rotaract-secondary dark:text-rotaract-cranberry uppercase tracking-widest group-hover:underline">Click to view project photos →</p>}
               </div>
             </motion.div>
           ))}
@@ -1178,19 +1201,19 @@ const ClubGallery = () => {
   ];
 
   return (
-    <section id="gallery" className="py-24 bg-white overflow-hidden">
+    <section id="gallery" className="py-24 bg-white dark:bg-dark-bg overflow-hidden transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
           <div className="max-w-2xl">
-            <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Our Fellowship</h2>
-            <h3 className="text-4xl md:text-5xl font-black text-rotaract-cranberry leading-tight tracking-tighter">
+            <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary dark:text-rotaract-cranberry mb-4">Our Fellowship</h2>
+            <h3 className="text-4xl md:text-5xl font-black text-rotaract-cranberry leading-tight tracking-tighter transition-colors">
               Moments of Service <br />
-              <span className="text-rotaract-secondary italic">Captured in Time</span>
+              <span className="text-rotaract-secondary dark:text-dark-text-primary italic">Captured in Time</span>
             </h3>
           </div>
           <div className="hidden md:block">
-            <div className="flex items-center gap-4 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-              <span className="w-12 h-px bg-gray-200"></span>
+            <div className="flex items-center gap-4 text-[10px] font-black text-gray-400 dark:text-dark-text-secondary uppercase tracking-widest transition-colors">
+              <span className="w-12 h-px bg-gray-200 dark:bg-dark-border"></span>
               {galleryImages.length} Moments Shared
             </div>
           </div>
@@ -1204,7 +1227,7 @@ const ClubGallery = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05, duration: 0.5 }}
               viewport={{ once: true }}
-              className="relative group rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 bg-gray-50"
+              className="relative group rounded-[32px] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 bg-gray-50 dark:bg-dark-surface border border-transparent dark:border-dark-border"
             >
               <img 
                 src={src} 
@@ -1259,16 +1282,16 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   };
 
   return (
-    <div className="pt-32 pb-24 min-h-screen bg-brand-bg/10 relative">
-      <div className="absolute top-0 right-0 w-full h-[500px] bg-rotaract-cranberry/[0.03] -skew-y-3 origin-top-right"></div>
+    <div className="pt-32 pb-24 min-h-screen bg-brand-bg/10 dark:bg-dark-bg/10 relative transition-colors duration-300">
+      <div className="absolute top-0 right-0 w-full h-[500px] bg-rotaract-cranberry/[0.03] dark:bg-white/[0.01] -skew-y-3 origin-top-right"></div>
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
         
         {/* Blog Header */}
         <div className="mb-20 text-center lg:text-left">
-          <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-4">Official Blog</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.4em] text-rotaract-secondary dark:text-rotaract-cranberry mb-4">Official Blog</h2>
           <h3 className="text-4xl md:text-6xl font-black text-rotaract-cranberry tracking-tighter italic leading-tight">
             Fellowship Tales & <br />
-            <span className="text-rotaract-secondary">Future Impact</span>
+            <span className="text-rotaract-secondary dark:text-dark-text-primary">Future Impact</span>
           </h3>
         </div>
 
@@ -1290,14 +1313,14 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 <span className="text-[10px] font-black bg-rotaract-cranberry text-white px-3 py-1 rounded-full uppercase tracking-[0.2em]">{activePost.category}</span>
                 <span className="text-gray-400 text-[10px] font-bold uppercase tracking-widest">{activePost.date}</span>
               </div>
-              <h1 className="text-3xl md:text-5xl font-black text-brand-dark leading-tight mb-8 tracking-tighter italic">
+              <h1 className="text-3xl md:text-5xl font-black text-brand-dark dark:text-dark-text-primary leading-tight mb-8 tracking-tighter italic transition-colors duration-300">
                 {activePost.title}
               </h1>
 
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                className="mb-12 rounded-[30px] md:rounded-[40px] overflow-hidden shadow-2xl border-4 border-white"
+                className="mb-12 rounded-[30px] md:rounded-[40px] overflow-hidden shadow-2xl border-4 border-white dark:border-dark-surface transition-colors duration-300"
               >
                 <img 
                   src={activePost.image} 
@@ -1308,7 +1331,7 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 />
               </motion.div>
               
-              <div className="flex items-center gap-4 mb-12 p-6 bg-brand-bg rounded-3xl border border-gray-100">
+              <div className="flex items-center gap-4 mb-12 p-6 bg-brand-bg dark:bg-dark-surface rounded-3xl border border-gray-100 dark:border-dark-border transition-colors duration-300">
                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-rotaract-cranberry/20 flex items-center justify-center shrink-0">
                    <img 
                      src={activePost.author.image} 
@@ -1320,14 +1343,14 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 </div>
                 <div>
                   <div className="text-[10px] font-black text-rotaract-cranberry uppercase tracking-widest">{activePost.author.role}</div>
-                  <div className="text-xl font-black text-brand-dark">{activePost.author.name}</div>
+                  <div className="text-xl font-black text-brand-dark dark:text-dark-text-primary">{activePost.author.name}</div>
                 </div>
               </div>
             </motion.div>
 
-            <article className="prose prose-lg max-w-none text-brand-muted font-medium leading-relaxed mb-16">
+            <article className="prose prose-lg dark:prose-invert max-w-none text-brand-muted dark:text-dark-text-secondary font-medium leading-relaxed mb-16 transition-colors duration-300">
               {activePost.quote && (
-                <p className="text-xl text-brand-dark font-bold italic mb-8 border-l-4 border-rotaract-secondary pl-6">
+                <p className="text-xl text-brand-dark dark:text-dark-text-primary font-bold italic mb-8 border-l-4 border-rotaract-secondary dark:border-rotaract-cranberry pl-6 transition-colors duration-300">
                   "{activePost.quote}"
                 </p>
               )}
@@ -1342,7 +1365,7 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                     <motion.div 
                       key={i}
                       whileHover={{ scale: 1.02 }}
-                      className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white"
+                      className="aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-white dark:border-dark-surface transition-colors duration-300"
                     >
                       <img src={url} alt={`Gallery image ${i+1}`} className="w-full h-full object-cover object-top" referrerPolicy="no-referrer" loading="lazy" />
                     </motion.div>
@@ -1403,7 +1426,7 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
           </div>
 
           {/* Sidebar: Upcoming Events & More Posts */}
-          <aside className="lg:border-l lg:border-gray-100 lg:pl-12">
+          <aside className="lg:border-l lg:border-gray-100 dark:lg:border-dark-border lg:pl-12 transition-colors duration-300">
             <div className="sticky top-40 space-y-12">
               <div>
                 <div className="flex items-center gap-4 mb-8">
@@ -1418,14 +1441,14 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                         setActivePostId(post.id);
                         window.scrollTo(0, 0);
                       }}
-                      className="w-full text-left p-4 rounded-2xl bg-white border border-gray-100 hover:border-rotaract-secondary transition-all group flex gap-4 items-center"
+                      className="w-full text-left p-4 rounded-2xl bg-white dark:bg-dark-surface border border-gray-100 dark:border-dark-border hover:border-rotaract-secondary transition-all group flex gap-4 items-center shadow-sm"
                     >
                       <div className="w-12 h-12 rounded-xl overflow-hidden shrink-0">
                         <img src={post.image} className="w-full h-full object-cover" alt="" referrerPolicy="no-referrer" />
                       </div>
                       <div>
-                        <h5 className="text-[10px] font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic">{post.title}</h5>
-                        <p className="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-1">{post.date}</p>
+                        <h5 className="text-[10px] font-black text-brand-dark dark:text-dark-text-primary group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic">{post.title}</h5>
+                        <p className="text-[8px] text-gray-400 dark:text-dark-text-secondary font-bold uppercase tracking-widest mt-1">{post.date}</p>
                       </div>
                     </button>
                   ))}
@@ -1446,19 +1469,19 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                       transition={{ delay: i * 0.1 }}
                       className="group"
                     >
-                      <div className="flex items-start gap-4 p-6 rounded-3xl bg-brand-bg border border-transparent hover:border-rotaract-secondary hover:bg-white hover:shadow-xl transition-all cursor-pointer">
-                        <div className="flex-shrink-0 w-12 h-12 bg-white rounded-xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
+                      <div className="flex items-start gap-4 p-6 rounded-3xl bg-brand-bg dark:bg-dark-bg border border-transparent hover:border-rotaract-secondary hover:bg-white dark:hover:bg-dark-surface hover:shadow-xl transition-all cursor-pointer">
+                        <div className="flex-shrink-0 w-12 h-12 bg-white dark:bg-dark-bg rounded-xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all shadow-sm">
                           <span className="text-[8px] uppercase font-bold tracking-tighter">{e.month}</span>
                           <span className="text-xl font-black leading-none">{e.day}</span>
                         </div>
                         <div>
-                          <h5 className="text-sm font-black text-brand-dark group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic mb-2">{e.title}</h5>
+                          <h5 className="text-sm font-black text-brand-dark dark:text-dark-text-primary group-hover:text-rotaract-cranberry transition-colors line-clamp-2 italic mb-2">{e.title}</h5>
                           <div className="flex flex-col gap-1">
-                            <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
-                              <Clock size={10} className="text-rotaract-secondary" /> {e.time}
+                            <div className="text-[10px] text-brand-muted dark:text-dark-text-secondary font-bold uppercase tracking-widest flex items-center gap-1.5">
+                              <Clock size={10} className="text-rotaract-secondary dark:text-rotaract-cranberry" /> {e.time}
                             </div>
-                            <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest flex items-center gap-1.5">
-                              <MapPin size={10} className="text-rotaract-secondary" /> {e.location}
+                            <div className="text-[10px] text-brand-muted dark:text-dark-text-secondary font-bold uppercase tracking-widest flex items-center gap-1.5">
+                              <MapPin size={10} className="text-rotaract-secondary dark:text-rotaract-cranberry" /> {e.location}
                             </div>
                           </div>
                         </div>
@@ -1468,9 +1491,9 @@ const Blog = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                 </div>
               </div>
 
-              <div className="p-8 bg-rotaract-cranberry/5 rounded-3xl border border-rotaract-cranberry/10">
+              <div className="p-8 bg-rotaract-cranberry/5 dark:bg-rotaract-cranberry/20 rounded-3xl border border-rotaract-cranberry/10 transition-colors duration-300">
                 <h4 className="text-xs font-black text-rotaract-cranberry uppercase tracking-widest mb-4 italic">Next General Meeting</h4>
-                <p className="text-sm text-brand-muted mb-6 leading-relaxed">
+                <p className="text-sm text-brand-muted dark:text-dark-text-secondary mb-6 leading-relaxed">
                   Join us for our next planning session. Your ideas drive our impact.
                 </p>
                 <a 
@@ -1496,13 +1519,13 @@ const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   const pastEvents = EVENTS.filter(e => isPastEvent(e.month, e.day));
   
   return (
-    <section id="events" className="py-24 bg-brand-bg">
+    <section id="events" className="py-24 bg-brand-bg dark:bg-dark-bg transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col lg:flex-row items-baseline lg:items-start gap-12 lg:gap-20">
           <div className="w-full lg:w-1/3 text-center lg:text-left">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary mb-4">The Calendar</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-rotaract-secondary dark:text-rotaract-cranberry mb-4">The Calendar</h2>
             <h3 className="text-4xl font-extrabold text-rotaract-cranberry mb-6 tracking-tight italic">Join the Fellowship</h3>
-            <p className="text-sm text-brand-muted leading-relaxed font-medium max-w-sm mx-auto lg:mx-0">We meet regularly and serve passionately. Click an event to learn more about how you can participate.</p>
+            <p className="text-sm text-brand-muted dark:text-dark-text-secondary leading-relaxed font-medium max-w-sm mx-auto lg:mx-0 transition-colors">We meet regularly and serve passionately. Click an event to learn more about how you can participate.</p>
             <button 
               onClick={() => setView('blog')}
               className="mt-8 text-rotaract-cranberry font-black uppercase tracking-widest text-xs flex items-center gap-2 hover:gap-4 transition-all mx-auto lg:mx-0"
@@ -1517,7 +1540,7 @@ const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
               <div>
                 <div className="flex items-center gap-4 mb-6">
                   <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-rotaract-cranberry">Upcoming Events</h4>
-                  <div className="h-px flex-1 bg-rotaract-cranberry/10"></div>
+                  <div className="h-px flex-1 bg-rotaract-cranberry/10 dark:bg-rotaract-cranberry/20"></div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {upcomingEvents.map((e, i) => (
@@ -1526,15 +1549,15 @@ const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                       initial={{ opacity: 0, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       onClick={() => setSelectedEvent(e)}
-                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white border border-gray-100 hover:shadow-xl transition-all group cursor-pointer"
+                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white dark:bg-dark-surface border border-gray-100 dark:border-dark-border hover:shadow-xl transition-all group cursor-pointer"
                     >
-                      <div className="flex-shrink-0 w-16 h-16 bg-pink-50 rounded-2xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all transform group-hover:scale-105">
+                      <div className="flex-shrink-0 w-16 h-16 bg-pink-50 dark:bg-rotaract-cranberry/10 rounded-2xl flex flex-col items-center justify-center text-rotaract-cranberry group-hover:bg-rotaract-cranberry group-hover:text-white transition-all transform group-hover:scale-105 shadow-sm">
                         <span className="text-[10px] uppercase font-bold tracking-tighter">{e.month}</span>
                         <span className="text-2xl font-black leading-none">{e.day}</span>
                       </div>
                       <div>
-                        <div className="text-base font-black text-brand-dark group-hover:text-rotaract-secondary transition-colors italic">{e.title}</div>
-                        <div className="text-[10px] text-brand-muted font-bold uppercase tracking-widest mt-1">Lead: {e.lead}</div>
+                        <div className="text-base font-black text-brand-dark dark:text-dark-text-primary group-hover:text-rotaract-secondary dark:group-hover:text-rotaract-cranberry transition-colors italic transition-colors">{e.title}</div>
+                        <div className="text-[10px] text-brand-muted dark:text-dark-text-secondary font-bold uppercase tracking-widest mt-1">Lead: {e.lead}</div>
                       </div>
                     </motion.div>
                   ))}
@@ -1546,8 +1569,8 @@ const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
             {pastEvents.length > 0 && (
               <div>
                 <div className="flex items-center gap-4 mb-6">
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-300">Recently Passed</h4>
-                  <div className="h-px flex-1 bg-gray-100"></div>
+                  <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-300 dark:text-gray-600">Recently Passed</h4>
+                  <div className="h-px flex-1 bg-gray-100 dark:bg-dark-border"></div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {pastEvents.map((e, i) => (
@@ -1556,15 +1579,15 @@ const Events = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
                       initial={{ opacity: 0 }}
                       whileInView={{ opacity: 1 }}
                       onClick={() => setSelectedEvent(e)}
-                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white/50 border border-transparent hover:bg-white hover:shadow-lg transition-all group cursor-pointer grayscale opacity-70 hover:grayscale-0 hover:opacity-100"
+                      className="flex items-center gap-6 p-4 rounded-[28px] bg-white/50 dark:bg-dark-surface/50 border border-transparent dark:border-dark-border hover:bg-white dark:hover:bg-dark-surface hover:shadow-lg transition-all group cursor-pointer grayscale opacity-70 hover:grayscale-0 hover:opacity-100"
                     >
-                      <div className="flex-shrink-0 w-16 h-16 bg-gray-100 rounded-2xl flex flex-col items-center justify-center text-gray-400 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
+                      <div className="flex-shrink-0 w-16 h-16 bg-gray-100 dark:bg-dark-bg rounded-2xl flex flex-col items-center justify-center text-gray-400 dark:text-gray-600 group-hover:bg-rotaract-cranberry group-hover:text-white transition-all">
                         <span className="text-[10px] uppercase font-bold tracking-tighter">{e.month}</span>
                         <span className="text-2xl font-black leading-none">{e.day}</span>
                       </div>
                       <div>
-                        <div className="text-base font-black text-gray-400 group-hover:text-brand-dark transition-colors italic line-through decoration-rotaract-secondary/20">{e.title}</div>
-                        <div className="text-[10px] text-gray-300 font-bold uppercase tracking-widest mt-1 italic">Event Concluded</div>
+                        <div className="text-base font-black text-gray-400 dark:text-gray-500 group-hover:text-brand-dark dark:group-hover:text-dark-text-primary transition-colors italic line-through decoration-rotaract-secondary/20">{e.title}</div>
+                        <div className="text-[10px] text-gray-300 dark:text-gray-600 font-bold uppercase tracking-widest mt-1 italic">Event Concluded</div>
                       </div>
                     </motion.div>
                   ))}
@@ -1592,56 +1615,56 @@ const JoinUs = () => {
   };
 
   return (
-    <section id="join" className="py-24 bg-white relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
+    <section id="join" className="py-24 bg-white dark:bg-dark-bg relative overflow-hidden transition-colors duration-300">
+      <div className="absolute top-0 right-0 w-96 h-96 bg-rotaract-secondary/5 dark:bg-rotaract-cranberry/5 blur-[120px] rounded-full -mr-48 -mt-48"></div>
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-rotaract-cranberry/5 blur-[120px] rounded-full -ml-48 -mb-48"></div>
       
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="bg-brand-dark rounded-[60px] p-8 md:p-20 text-white shadow-2xl relative overflow-hidden">
+        <div className="bg-[#d91e5c] rounded-[60px] p-8 md:p-20 text-white shadow-2xl relative overflow-hidden transition-colors duration-300">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-rotaract-secondary mb-6">Be the Change</h2>
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#000000] mb-6 transition-colors">Be the Change</h2>
               <h3 className="text-4xl md:text-6xl font-black mb-8 tracking-tighter leading-tight italic">
                 Every Hand Joined <br />
-                <span className="text-rotaract-secondary">Strengthens Ibadan.</span>
+                <span className="text-[#000000]">Strengthens Ibadan.</span>
               </h3>
-              <p className="text-lg text-gray-400 mb-10 leading-relaxed font-light">
+              <p className="text-lg text-[#ffffff] mb-10 leading-relaxed font-light transition-colors">
                 Join our fellowship of young leaders dedicated to service, integrity, and sustainable impact. Your presence makes our collective voice louder.
               </p>
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry">
                     <Mail size={20} />
                   </div>
                   <div>
-                    <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Email Us</div>
+                    <div className="text-[10px] font-black uppercase tracking-widest text-[#000000]">Email Us</div>
                     <div className="text-sm font-bold">racibadan.ringroad@gmail.com</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary">
+                  <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry">
                     <Phone size={20} />
                   </div>
                   <div>
-                    <div className="text-[10px] font-black uppercase tracking-widest text-gray-500">Call / WhatsApp</div>
+                    <div className="text-[10px] font-black uppercase tracking-widest text-[#000000]">Call / WhatsApp</div>
                     <div className="text-sm font-bold">+234 703 360 4513</div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-[40px] p-8 md:p-12 text-brand-dark shadow-inner">
+            <div className="bg-white dark:bg-dark-bg rounded-[40px] p-8 md:p-12 text-brand-dark dark:text-dark-text-primary shadow-inner transition-colors duration-300">
               {submitted ? (
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
                   className="text-center py-12"
                 >
-                  <div className="w-20 h-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <div className="w-20 h-20 bg-green-50 dark:bg-green-500/10 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
                     <CheckCircle2 size={40} />
                   </div>
                   <h4 className="text-2xl font-black mb-2 italic">Ready to Serve!</h4>
-                  <p className="text-brand-muted text-sm px-4">Your application has been initiated. If your email client didn't open, please email us directly.</p>
+                  <p className="text-brand-muted dark:text-dark-text-secondary text-sm px-4">Your application has been initiated. If your email client didn't open, please email us directly.</p>
                   <button 
                     onClick={() => setSubmitted(false)}
                     className="mt-8 text-rotaract-cranberry font-black uppercase tracking-[0.2em] text-xs hover:underline"
@@ -1657,7 +1680,7 @@ const JoinUs = () => {
                       <input 
                         type="text" 
                         required
-                        className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                        className="w-full bg-brand-bg dark:bg-dark-surface border border-gray-100 dark:border-dark-border rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary dark:focus:border-rotaract-cranberry transition-colors"
                         value={formData.name}
                         onChange={(e) => setFormData({...formData, name: e.target.value})}
                       />
@@ -1667,7 +1690,7 @@ const JoinUs = () => {
                       <input 
                         type="email" 
                         required
-                        className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                        className="w-full bg-brand-bg dark:bg-dark-surface border border-gray-100 dark:border-dark-border rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary dark:focus:border-rotaract-cranberry transition-colors"
                         value={formData.email}
                         onChange={(e) => setFormData({...formData, email: e.target.value})}
                       />
@@ -1678,7 +1701,7 @@ const JoinUs = () => {
                     <input 
                       type="tel" 
                       required
-                      className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary"
+                      className="w-full bg-brand-bg dark:bg-dark-surface border border-gray-100 dark:border-dark-border rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary dark:focus:border-rotaract-cranberry transition-colors"
                       value={formData.phone}
                       onChange={(e) => setFormData({...formData, phone: e.target.value})}
                     />
@@ -1687,7 +1710,7 @@ const JoinUs = () => {
                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">Message / Why Join?</label>
                     <textarea 
                       rows={4}
-                      className="w-full bg-brand-bg border border-gray-100 rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary resize-none"
+                      className="w-full bg-brand-bg dark:bg-dark-surface border border-gray-100 dark:border-dark-border rounded-2xl px-6 py-4 text-sm font-bold focus:outline-none focus:border-rotaract-secondary dark:focus:border-rotaract-cranberry resize-none transition-colors"
                       value={formData.message}
                       onChange={(e) => setFormData({...formData, message: e.target.value})}
                     ></textarea>
@@ -1711,44 +1734,44 @@ const InstagramFeed = () => {
 
 const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   return (
-    <footer className="bg-brand-dark py-20 relative overflow-hidden">
+    <footer className="bg-brand-dark dark:bg-dark-bg py-20 relative overflow-hidden transition-colors duration-300">
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/40 to-transparent"></div>
       <div className="max-w-7xl mx-auto px-12 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
           <div className="text-center md:text-left relative">
-            <button onClick={() => setView('home')} className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-secondary hidden md:block rounded-full opacity-50 cursor-pointer"></button>
+            <button onClick={() => setView('home')} className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-secondary dark:bg-rotaract-cranberry hidden md:block rounded-full opacity-50 cursor-pointer"></button>
             <h3 className="text-2xl md:text-3xl font-black text-white tracking-tighter leading-tight mb-2 italic">
               Rotaract Club Of <br />
-              <span className="text-rotaract-secondary italic">Ibadan Ring Road</span>
+              <span className="text-rotaract-secondary dark:text-rotaract-cranberry italic">Ibadan Ring Road</span>
             </h3>
-            <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
-              <span className="w-8 h-px bg-gray-600 hidden md:block"></span>
-              Service Above Self
+            <p className="text-[10px] font-black text-gray-400 dark:text-dark-text-secondary uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
+              <span className="w-8 h-px bg-gray-600 dark:bg-dark-border hidden md:block"></span>
+              Rotary International
             </p>
-            <p className="text-[10px] font-black text-gray-300 uppercase tracking-[0.4em] flex items-center justify-center md:justify-start gap-2 mt-4">
-              <MapPin size={10} className="text-rotaract-secondary" />
+            <p className="text-[10px] font-black text-gray-300 dark:text-dark-text-secondary uppercase tracking-[0.4em] flex items-center justify-center md:justify-start gap-2 mt-4">
+              <MapPin size={10} className="text-rotaract-secondary dark:text-rotaract-cranberry" />
               Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400">
-            <button onClick={() => setView('home')} className="hover:text-rotaract-secondary transition-colors">Home</button>
-            <button onClick={() => setView('blog')} className="hover:text-rotaract-secondary transition-colors">Blog</button>
-            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-secondary transition-colors">Join Us</a>
+          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-dark-text-secondary">
+            <button onClick={() => setView('home')} className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Home</button>
+            <button onClick={() => setView('blog')} className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Blog</button>
+            <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Join Us</a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Instagram size={20} />
             </a>
-            <a href="mailto:racibadan.ringroad@gmail.com" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+            <a href="mailto:racibadan.ringroad@gmail.com" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Mail size={20} />
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-gray-500 font-bold uppercase tracking-[0.2em] border-t border-white/5 pt-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-gray-500 dark:text-dark-text-secondary font-bold uppercase tracking-[0.2em] border-t border-white/5 dark:border-dark-border pt-12">
           <div>© 2026 Rotaract Club Of Ibadan Ring Road. District 9126</div>
           <div className="flex items-center gap-2 text-rotaract-cranberry/60">
-            <span className="w-1.5 h-1.5 bg-rotaract-secondary rounded-full"></span>
+            <span className="w-1.5 h-1.5 bg-rotaract-secondary dark:bg-rotaract-cranberry rounded-full"></span>
             Developed by Code Dynasty
           </div>
         </div>
@@ -1759,6 +1782,23 @@ const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
 
 export default function App() {
   const [view, setView] = useState<'home' | 'blog'>('home');
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('darkMode') === 'true' || 
+             (!('darkMode' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    }
+    return false;
+  });
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('darkMode', 'true');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('darkMode', 'false');
+    }
+  }, [darkMode]);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -1772,13 +1812,18 @@ export default function App() {
   }, [view]);
 
   return (
-    <div className="font-sans text-brand-dark bg-white subpixel-antialiased">
+    <div className="font-sans text-brand-dark dark:text-dark-text-primary bg-white dark:bg-dark-bg subpixel-antialiased transition-colors duration-300">
       <motion.div 
         className="fixed top-0 left-0 right-0 h-1.5 bg-rotaract-secondary z-[100] origin-left shadow-[0_0_15px_#1E293B]"
         style={{ scaleX }}
       />
       
-      <Navbar setView={setView} currentView={view} />
+      <Navbar 
+        setView={setView} 
+        currentView={view} 
+        darkMode={darkMode} 
+        setDarkMode={setDarkMode} 
+      />
       
       <main>
         {view === 'home' ? (
