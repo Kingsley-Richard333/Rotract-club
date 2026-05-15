@@ -15,6 +15,7 @@ import {
   Briefcase,
   Clock,
   Globe,
+  Facebook,
   Instagram,
   Leaf,
   Linkedin,
@@ -1746,7 +1747,7 @@ const InstagramFeed = () => {
 
 const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
   return (
-    <footer className="bg-brand-dark dark:bg-dark-bg py-20 relative overflow-hidden transition-colors duration-300">
+    <footer className="bg-[#ae0039] py-20 relative overflow-hidden transition-colors duration-300">
       <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-rotaract-cranberry/40 to-transparent"></div>
       <div className="max-w-7xl mx-auto px-12 relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-center gap-12 mb-16">
@@ -1754,9 +1755,9 @@ const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
             <button onClick={() => setView('home')} className="absolute -left-6 top-0 bottom-0 w-1 bg-rotaract-secondary dark:bg-rotaract-cranberry hidden md:block rounded-full opacity-50 cursor-pointer"></button>
             <h3 className="text-2xl md:text-3xl font-black text-white tracking-tighter leading-tight mb-2 italic">
               Rotaract Club Of <br />
-              <span className="text-rotaract-secondary dark:text-rotaract-cranberry italic">Ibadan Ring Road</span>
+              <span className="text-[#000000] italic">Ibadan Ring Road</span>
             </h3>
-            <p className="text-[10px] font-black text-gray-400 dark:text-dark-text-secondary uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
+            <p className="text-[10px] font-black text-[#000000] uppercase tracking-[0.6em] flex items-center justify-center md:justify-start gap-2">
               <span className="w-8 h-px bg-gray-600 dark:bg-dark-border hidden md:block"></span>
               Rotary International
             </p>
@@ -1765,24 +1766,30 @@ const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
               Meeting Venue: Panthers Hub, Familusi Avenue, Iyaganku, Ibadan.
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-gray-400 dark:text-dark-text-secondary">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-[10px] font-black uppercase tracking-widest text-[#000000]">
             <button onClick={() => setView('home')} className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Home</button>
             <button onClick={() => setView('blog')} className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Blog</button>
             <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Join Us</a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+            <a href="https://facebook.com/racib.ringroad" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+              <Facebook size={20} />
+            </a>
+            <a href="https://twitter.com/racib_ringroad" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+              <Twitter size={20} />
+            </a>
+            <a href="https://www.instagram.com/racib.ringroad/" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Instagram size={20} />
             </a>
-            <a href="mailto:racibadan.ringroad@gmail.com" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-rotaract-secondary dark:text-rotaract-cranberry hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+            <a href="mailto:racibadan.ringroad@gmail.com" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Mail size={20} />
             </a>
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-gray-500 dark:text-dark-text-secondary font-bold uppercase tracking-[0.2em] border-t border-white/5 dark:border-dark-border pt-12">
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] text-[#000000] font-bold uppercase tracking-[0.2em] border-t border-white/5 dark:border-dark-border pt-12">
           <div>© 2026 Rotaract Club Of Ibadan Ring Road. District 9126</div>
-          <div className="flex items-center gap-2 text-rotaract-cranberry/60">
+          <div className="flex items-center gap-2 text-[#000000] font-bold">
             <span className="w-1.5 h-1.5 bg-rotaract-secondary dark:bg-rotaract-cranberry rounded-full"></span>
             Developed by Code Dynasty
           </div>
