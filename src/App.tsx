@@ -370,7 +370,7 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
     <>
       <Marquee />
       <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? `${isThemeScrolled ? 'md:shadow-sm' : 'shadow-sm'} py-4 h-16 flex items-center` : 'bg-transparent py-8 h-24 md:h-32 flex items-center'}`} style={{ top: '2.5rem' }}>
-        <div className={`max-w-7xl mx-auto px-10 w-full flex justify-between items-center rounded-2xl py-2 shadow-2xl transition-all duration-500 ${isThemeScrolled ? 'md:bg-[#000000] bg-transparent' : 'bg-[#000000]'}`}>
+        <div className="max-w-7xl mx-auto px-10 w-full flex justify-between items-center bg-white rounded-2xl py-2 shadow-2xl transition-all duration-500">
           <button 
             onClick={() => setView('home')} 
             className="flex items-center gap-4 group"
@@ -380,14 +380,14 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
               <img 
                 src="https://lh3.googleusercontent.com/d/1o7MJOsIYWbMCs8Xtio_WmCQCEjCYQ3WO" 
                 alt="Rotaract Club Of Ibadan Ring Road" 
-                className={`${isThemeScrolled ? 'md:bg-[#000000] bg-transparent' : 'bg-[#000000]'} w-[190px] h-[100px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl`}
+                className="bg-white w-[190px] h-[100px] object-contain relative z-10 transition-all duration-500 group-hover:scale-110 rounded-xl"
                 referrerPolicy="no-referrer"
               />
             </div>
           </button>
 
           {/* Desktop Links */}
-          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-white mr-6">
+          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-black mr-6">
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
@@ -401,7 +401,7 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
                      setView('home');
                   }
                 }}
-                className={`transition-colors text-white hover:text-rotaract-cranberry ${scrolled ? 'text-white/90 dark:text-white/90 hover:text-rotaract-cranberry' : 'text-white/80 hover:text-white'} ${currentView === link.view && link.view === 'blog' ? 'text-rotaract-cranberry font-black' : ''}`}
+                className={`transition-colors text-black hover:text-rotaract-cranberry ${scrolled ? 'text-black/90 dark:text-black/90 hover:text-rotaract-cranberry' : 'text-black/80 hover:text-rotaract-cranberry'} ${currentView === link.view && link.view === 'blog' ? 'text-rotaract-cranberry font-black' : ''}`}
               >
                 {link.name}
               </a>
@@ -418,7 +418,7 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
             
             <button 
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2.5 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all shadow-sm"
+              className="p-2.5 rounded-xl bg-black/5 text-black hover:bg-black/10 transition-all shadow-sm"
               aria-label="Toggle Dark Mode"
             >
               {darkMode ? <Sun size={18} /> : <Moon size={18} />}
@@ -429,12 +429,12 @@ const Navbar = ({ setView, currentView, darkMode, setDarkMode }: {
           <div className="flex items-center gap-4 md:hidden">
             <button 
               onClick={() => setDarkMode(!darkMode)}
-              className="p-2 text-white bg-white/10 rounded-lg"
+              className="p-2 text-black bg-black/5 rounded-lg"
             >
               {darkMode ? <Sun size={20} /> : <Moon size={20} />}
             </button>
             <button onClick={() => setIsOpen(!isOpen)}>
-              {isOpen ? <X size={24} className="text-white" /> : <Menu size={24} className="text-white mr-4" />}
+              {isOpen ? <X size={24} className="text-black" /> : <Menu size={24} className="text-black mr-4" />}
             </button>
           </div>
         </div>
@@ -1772,7 +1772,7 @@ const Footer = ({ setView }: { setView: (v: 'home' | 'blog') => void }) => {
             <a href="https://wa.me/2347033604513" target="_blank" rel="noopener noreferrer" className="hover:text-rotaract-secondary dark:hover:text-rotaract-cranberry transition-colors">Join Us</a>
           </div>
           <div className="flex items-center gap-4">
-            <a href="https://facebook.com/racib.ringroad" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
+            <a href="https://www.facebook.com/profile.php?id=100094041052461" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
               <Facebook size={20} />
             </a>
             <a href="https://twitter.com/racib_ringroad" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-white/5 border border-white/10 rounded-2xl flex items-center justify-center text-white hover:bg-rotaract-secondary hover:text-white transition-all shadow-sm">
