@@ -36,6 +36,15 @@ import {
 
 // --- Types ---
 
+import AdetekFellowshipImage from './assets/images/regenerated_image_1779307884960.jpg';
+import GalleryImage1 from './assets/images/regenerated_image_1779308147307.jpg';
+import GalleryImage2 from './assets/images/regenerated_image_1779308148373.jpg';
+import GalleryImage3 from './assets/images/regenerated_image_1779308149745.jpg';
+import GalleryImage4 from './assets/images/regenerated_image_1779308150513.jpg';
+import GalleryImage5 from './assets/images/regenerated_image_1779308151224.jpg';
+import GalleryImage6 from './assets/images/regenerated_image_1779308152032.jpg';
+import GalleryImage7 from './assets/images/regenerated_image_1779308152663.jpg';
+
 interface Event {
   month: string;
   day: string;
@@ -100,6 +109,37 @@ const EVENTS: Event[] = [
 ];
 
 const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'joint-fellowship-bodija-2026',
+    category: 'Joint Fellowship',
+    date: 'May 20, 2026',
+    title: 'Youths Creating Lasting Impact: Special Joint Fellowship at Bodija',
+    image: AdetekFellowshipImage,
+    author: {
+      name: 'Rtr. Popoola Samuel',
+      role: 'President',
+      image: 'https://lh3.googleusercontent.com/d/1KaCnXu6se4o7ojq5Jj-WTYUhQpUm6mML'
+    },
+    content: [
+      "Yesterday’s joint fellowship was a powerful reminder that young people are not just the future of service — we are the force driving impact today. 💫",
+      "The Rotary Club of Nigeria – Next Generation, and the Rotaract Club of the University of Ibadan, in collaboration with the Rotaract Club of Ibadan Ring Road, successfully hosted an impactful and powerful fellowship session focusing on youth leadership, service, and sustainable community impact.",
+      "The theme of the evening, \"The Involvement of Youths (Rotaractors and Young Rotarians) in Creating Lasting Impact Projects,\" sparked passionate discussions. From insightful conversations to inspiring moments of connection, we explored the vital role Rotaractors and Young Rotarians play in creating sustainable and lasting community projects. 🌍✨",
+      "Our esteemed guest speaker, Rtn. Kazeem Akinade Olanrewaju — President of the Rotary D9126 Alumni Association and District Chair of Rotary Alumni — shared invaluable, highly motivating insights. A huge thank you to him for sharing these valuable insights and inspiring us toward greater service, excellence, and leadership.",
+      "The fellowship, held at No. 45, Adetek House, Beside Danest Hotel, Adeyi Avenue, Bodija, Ibadan, was attended by numerous passionate young headers. Together with the Rotaract Club of University of Ibadan and Rotary Club of Nigeria – Next Generation, we continue to strengthen the bond of fellowship, leadership, and service above self. 🤝❤️",
+      "Here are some highlights from an amazing and impactful evening. 📸 Thank you to everyone whose presence added immense value and contributed to the success of this special gathering.",
+      "📞 R.S.V.P: Tomi Adeyi – 07060576764, Olasunkanmi Afreeka - 08139038322"
+    ],
+    quote: "Young people are not just the future of service — we are the force driving impact today. Together, we create sustainable community projects that last.",
+    gallery: [
+      GalleryImage1,
+      GalleryImage2,
+      GalleryImage3,
+      GalleryImage4,
+      GalleryImage5,
+      GalleryImage6,
+      GalleryImage7
+    ]
+  },
   {
     id: 'diaper-drive-2025',
     category: 'Service Project',
